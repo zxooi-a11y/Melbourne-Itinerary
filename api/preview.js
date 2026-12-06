@@ -45,13 +45,33 @@ async function wikiImage(name) {
   return null;
 }
 
+// Google Places (New): first photo of the matching place. Needs GOOGLE_MAPS_API_KEY (Places API (New) enabled).
+async function googlePhoto(query) {
+  const key = process.env.GOOGLE_MAPS_API_KEY;
+  if (!key) return null;
+  try {
+    const r = await fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'places.photos' },
+      body: JSON.stringify({ textQuery: query, maxResultCount: 1 }),
+    });
+    const ph = (await r.json()).places?.[0]?.photos?.[0]?.name;
+    if (!ph) return null;
+    const m = await fetch(`https://places.googleapis.com/v1/${ph}/media?maxWidthPx=600&skipHttpRedirect=true`, { headers: { 'X-Goog-Api-Key': key } });
+    return (await m.json()).photoUri || null;
+  } catch {}
+  return null;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=604800, max-age=86400');
   const name = typeof req.query.name === 'string' ? req.query.name.slice(0, 120) : '';
   const url = typeof req.query.url === 'string' ? req.query.url : '';
   const tag = typeof req.query.tag === 'string' ? req.query.tag : '';
   if (!name) return res.status(400).json({ error: 'name required' });
-  let img = url ? await ogImage(url) : null;
+  const addr = typeof req.query.addr === 'string' ? req.query.addr.slice(0, 200) : '';
+  let img = await googlePhoto(`${name}, ${addr}`.replace(/\s*\(.*?\)\s*/g, ' '));
+  if (!img && url) img = await ogImage(url);
   if (!img && !NOWIKI.has(tag)) img = await wikiImage(name);
   res.status(200).json({ img });
 }

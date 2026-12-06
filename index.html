@@ -409,7 +409,7 @@ async function drawMap(){
 function screen(kicker,title,body){
   return `<section class="hero"><div class="row1"><div><div class="k">${kicker}</div></div><div class="sync">${syncHtml()}</div></div><h1 style="margin-top:22px">${title}</h1></section><section class="sheet" style="padding-top:22px">${body}</section>`;
 }
-const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img2")||"{}")}catch{return{}}})();
+const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img3")||"{}")}catch{return{}}})();
 function prev(p){
   const L=(D.links||{})[p.name], inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
   const att=`data-n="${esc(p.name)}"`;
@@ -425,9 +425,9 @@ async function fillPreviews(){
       const a=els[i++],n=a.dataset.n,pl=D.places.find(x=>x.name===n);if(!pl)continue;
       if(!(n in IMG)){
         try{const L=(D.links||{})[n];
-          const r=await fetch(`/api/preview?name=${encodeURIComponent(n)}&tag=${encodeURIComponent(pl.tag)}${L&&L.type==="web"?"&url="+encodeURIComponent(L.url):""}`);
+          const r=await fetch(`/api/preview?name=${encodeURIComponent(n)}&tag=${encodeURIComponent(pl.tag)}&addr=${encodeURIComponent(pl.address)}${L&&L.type==="web"?"&url="+encodeURIComponent(L.url):""}`);
           IMG[n]=r.ok?((await r.json()).img||null):null;
-          localStorage.setItem("mel-img2",JSON.stringify(IMG));
+          localStorage.setItem("mel-img3",JSON.stringify(IMG));
         }catch{continue}
       }
       if(IMG[n])show(a,IMG[n]);
