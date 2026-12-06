@@ -59,6 +59,7 @@ h1{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em;margin
 .pin{width:30px;height:30px;border-radius:50%;background:var(--g2);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 3px 10px #0004}
 .pin.d{background:var(--lime);color:var(--g3)}
 .leaflet-container{font-family:inherit;background:#dfe6da}
+.leaflet-tile-pane{filter:saturate(.55) contrast(.95)}
 .leaflet-control-attribution{font-size:9px!important}
 
 /* ---- timeline ---- */
@@ -301,7 +302,7 @@ async function drawMap(){
   if(!pts.length){el.innerHTML='<div class="nomap">No mapped stops for this day</div>';return}
   const dayId=selDay;
   map=L.map(el,{zoomControl:false,dragging:!L.Browser.mobile,scrollWheelZoom:false,tap:false}).setView(pts[0].ll,12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO",maxZoom:19}).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(map);
   pts.forEach(p=>{
     const done=get("stop",p.s.id).done;
     L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="pin ${done?"d":""}">${p.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]})})
