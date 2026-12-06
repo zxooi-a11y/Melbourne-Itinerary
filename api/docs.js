@@ -6,7 +6,7 @@
 import { neon } from '@neondatabase/serverless';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const STOP = /^d\d{1,2}-\d{1,2}$/;
+const STOP = /^(d\d{1,2}-\d{1,2}|c-[a-z0-9]{6,20})$/;
 const MIMES = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'image/gif']);
 const MAX_BYTES = 3 * 1024 * 1024; // base64 body must stay under Vercel's 4.5 MB request limit
 
