@@ -26,10 +26,10 @@ export default async function handler(req, res) {
       // COALESCE keeps the existing value when a field is not supplied.
       await sql`
         insert into item_state (kind, item_id, done, note)
-        values (${b.kind}, ${b.item_id}, coalesce(${done}, false), coalesce(${note}, ''))
+        values (${b.kind}, ${b.item_id}, coalesce(${done}::boolean, false), coalesce(${note}::text, ''))
         on conflict (kind, item_id) do update set
-          done = coalesce(${done}, item_state.done),
-          note = coalesce(${note}, item_state.note),
+          done = coalesce(${done}::boolean, item_state.done),
+          note = coalesce(${note}::text, item_state.note),
           updated_at = now()`;
       return res.status(200).json({ ok: true });
     }
