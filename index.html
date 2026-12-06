@@ -154,6 +154,14 @@ textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px
 .btn{border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;text-align:center;background:var(--g2);color:#fff;display:block;text-decoration:none;width:100%}
 .btn.lime{background:var(--lime);color:var(--g3)}
 .btn.off{background:var(--soft);color:var(--mut)}
+.pcard .pv{position:relative;display:block;height:84px;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--g2);text-decoration:none}
+.pcard .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard .pv .fb{position:absolute;inset:0;display:grid;place-items:center}
+.pcard .pv.ok .fb{display:none}
+.pcard .pv .lk{position:absolute;right:6px;bottom:6px;background:var(--g3);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
+.act{display:flex;gap:8px;align-items:center}
+.act .btn{flex:1;width:auto}
+.mapb{flex:none;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--g2);display:grid;place-items:center}
 .mapl{font-size:12px;font-weight:700;color:var(--g2);text-decoration:none}
 .opt{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #1b44300f}
 .opt.sel{background:#e9f0e2;box-shadow:inset 0 0 0 2px var(--g2)}
@@ -401,6 +409,28 @@ async function drawMap(){
 function screen(kicker,title,body){
   return `<section class="hero"><div class="row1"><div><div class="k">${kicker}</div></div><div class="sync">${syncHtml()}</div></div><h1 style="margin-top:22px">${title}</h1></section><section class="sheet" style="padding-top:22px">${body}</section>`;
 }
+const GEO=(()=>{try{return JSON.parse(localStorage.getItem("mel-geo")||"{}")}catch{return{}}})();
+function prev(p){
+  const L=(D.links||{})[p.name];
+  if(!L)return `<div class="em">${ico(TAGICON[p.tag]||"pin")}</div>`;
+  return `<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" data-n="${esc(p.name)}" aria-label="${esc(p.name)} ${L.type==="ig"?"Instagram":"website"}">
+    <span class="fb">${ico(TAGICON[p.tag]||"pin")}</span><span class="lk">${L.type==="ig"?"Instagram":"Website"} ↗</span></a>`;
+}
+async function fillPreviews(){
+  if(!MAPBOX_TOKEN)return;
+  for(const a of document.querySelectorAll(".pv[data-n]")){
+    const n=a.dataset.n,pl=D.places.find(x=>x.name===n);if(!pl)continue;
+    let c=(D.coords||{})[n]||GEO[n];
+    if(!c){
+      try{const r=await fetch(`https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(n+", "+pl.address)}&proximity=144.9631,-37.8136&country=au&limit=1&access_token=${MAPBOX_TOKEN}`);
+        const f=(await r.json()).features?.[0];if(f){c=[f.properties.coordinates.latitude,f.properties.coordinates.longitude];GEO[n]=c;localStorage.setItem("mel-geo",JSON.stringify(GEO))}}catch{}
+    }
+    if(!c)continue;
+    const img=new Image();img.alt="";
+    img.src=`https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/pin-s+2c5a3d(${c[1]},${c[0]})/${c[1]},${c[0]},15/400x240@2x?access_token=${MAPBOX_TOKEN}&attribution=false&logo=false`;
+    img.onload=()=>{a.prepend(img);a.classList.add("ok")};
+  }
+}
 function places(){
   const tags=["All",...new Set(D.places.map(p=>p.tag))];
   const list=D.places.filter(p=>placeFilter==="All"||p.tag===placeFilter);
@@ -411,9 +441,9 @@ function places(){
     <div style="font-size:13px;font-weight:600;opacity:.85">${vis>=goal?"Card complete!":(goal-vis)+" more stamps to fill the card"}</div></div>
   <div class="chips">${tags.map(t=>`<button class="chip ${t===placeFilter?"on":""}" data-act="filter" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
   <div class="grid">${list.map(p=>{const v=get("place",p.name).done;return `<div class="pcard ${v?"v":""}">
-    <div class="em">${ico(TAGICON[p.tag]||"pin")}</div><b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p>
-    <a class="mapl" href="${mapUrl(p.address)}" target="_blank" rel="noopener">Open in Maps</a>
-    <button class="btn ${v?"off":""}" data-act="toggle" data-kind="place" data-id="${esc(p.name)}">${v?"Stamped":"Stamp it"}</button></div>`}).join("")}</div>`);
+    ${prev(p)}<b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p>
+    <div class="act"><button class="btn ${v?"off":""}" data-act="toggle" data-kind="place" data-id="${esc(p.name)}">${v?"Stamped":"Stamp it"}</button>
+    <a class="mapb" href="${mapUrl(p.address)}" target="_blank" rel="noopener" aria-label="Open in Maps" title="Open in Maps">${ico("nav")}</a></div></div>`}).join("")}</div>`);
 }
 function tours(){
   return screen("Bookings","Tours &amp;<br>tickets",D.options.map(g=>`<h3>${esc(g.group)}</h3><div class="desc" style="margin:-8px 0 12px">${esc(g.sub)}</div>`+g.items.map(o=>{const sel=get("option",o.id).done;return `<div class="opt ${sel?"sel":""}">
@@ -434,6 +464,7 @@ function render(keepScroll){
     if(on)p.scrollLeft=on.offsetLeft-p.clientWidth/2+on.offsetWidth/2;
     drawMap();
   }
+  if(tab==="places")fillPreviews();
 }
 
 /* ---------- events ---------- */

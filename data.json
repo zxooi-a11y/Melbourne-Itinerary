@@ -818,5 +818,127 @@
    -37.8262,
    144.9598
   ]
+ },
+ "links": {
+  "Raya Bakery": {
+   "url": "https://rayamelbourne.com",
+   "type": "web"
+  },
+  "Lune Croissanterie": {
+   "url": "https://lunecroissanterie.com",
+   "type": "web"
+  },
+  "Lune Croissanterie Melbourne CBD on Russell": {
+   "url": "https://lunecroissanterie.com",
+   "type": "web"
+  },
+  "Higher Ground": {
+   "url": "https://highergroundmelbourne.com.au",
+   "type": "web"
+  },
+  "Hectors Deli": {
+   "url": "https://hectorsdeli.com.au",
+   "type": "web"
+  },
+  "Nico's Sandwich Deli": {
+   "url": "https://nicos.melbourne",
+   "type": "web"
+  },
+  "Remo's Pasta & Tiramisu Italian Restaurant": {
+   "url": "https://remos.com.au",
+   "type": "web"
+  },
+  "Ishiya Japanese Stonegrill": {
+   "url": "https://www.ishiyastonegrill.com.au",
+   "type": "web"
+  },
+  "Hubert Estate (St Huberts) - Quarters": {
+   "url": "https://hubertestate.com.au",
+   "type": "web"
+  },
+  "Yering Farm Wines": {
+   "url": "https://www.yeringfarmwines.com",
+   "type": "web"
+  },
+  "Tokar Estate": {
+   "url": "https://www.tokarestate.com.au",
+   "type": "web"
+  },
+  "Domaine Chandon": {
+   "url": "https://www.chandon.com.au",
+   "type": "web"
+  },
+  "Shrine of Rememberance": {
+   "url": "https://www.shrine.org.au",
+   "type": "web"
+  },
+  "National Gallery of Victoria": {
+   "url": "https://www.ngv.vic.gov.au",
+   "type": "web"
+  },
+  "State Library Victoria": {
+   "url": "https://www.slv.vic.gov.au",
+   "type": "web"
+  },
+  "Royal Botanic Gardens": {
+   "url": "https://www.rbg.vic.gov.au/melbourne",
+   "type": "web"
+  },
+  "Queen Victoria Market": {
+   "url": "https://qvm.com.au",
+   "type": "web"
+  },
+  "South Melbourne Market": {
+   "url": "https://southmelbournemarket.com.au",
+   "type": "web"
+  },
+  "Melbourne Central": {
+   "url": "https://www.melbournecentral.com.au",
+   "type": "web"
+  },
+  "Chadstone Shopping Centre": {
+   "url": "https://www.chadstone.com.au",
+   "type": "web"
+  },
+  "Crown LIVE": {
+   "url": "https://www.crownmelbourne.com.au",
+   "type": "web"
+  },
+  "Melbourne Airport": {
+   "url": "https://www.melbourneairport.com.au",
+   "type": "web"
+  },
+  "Moonlit Sanctuary Wildlife Conservation Park": {
+   "url": "https://moonlitsanctuary.com.au",
+   "type": "web"
+  },
+  "Penguin Parade": {
+   "url": "https://www.penguins.org.au",
+   "type": "web"
+  },
+  "Nobbies Centre": {
+   "url": "https://www.penguins.org.au",
+   "type": "web"
+  },
+  "Four Pillars Gin Distillery": {
+   "url": "https://fourpillars.com",
+   "type": "web"
+  },
+  "Watts River Brewing": {
+   "url": "https://wattsriverbrewing.com.au",
+   "type": "web"
+  },
+  "The Chocolateries Yarra Valley": {
+   "url": "https://www.chocolateries.com",
+   "type": "web"
+  },
+  "Planetshakers Church Melbourne City Campus": {
+   "url": "https://planetshakers.com",
+   "type": "web"
+  },
+  "Good Measure": {
+   "url": "https://www.instagram.com/goodmeasuremelbourne/",
+   "type": "ig"
+  }
  }
 }
