@@ -59,7 +59,6 @@ h1{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em;margin
 .pin{width:30px;height:30px;border-radius:50%;background:var(--g2);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 3px 10px #0004}
 .pin.d{background:var(--lime);color:var(--g3)}
 .leaflet-container{font-family:inherit;background:#dfe6da}
-.leaflet-tile-pane{filter:saturate(.55) contrast(.95)}
 .leaflet-control-attribution{font-size:9px!important}
 
 /* ---- timeline ---- */
@@ -184,7 +183,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mapUrl=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+(/VIC|Australia/.test(a)?"":", Melbourne"));
 
-let D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
+let MAPBOX_TOKEN=null, D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
 const open=new Set(), routeCache={}, noteTimers={};
 const key=(k,id)=>k+":"+id;
 const get=(k,id)=>state[key(k,id)]||{done:false,note:""};
@@ -302,7 +301,9 @@ async function drawMap(){
   if(!pts.length){el.innerHTML='<div class="nomap">No mapped stops for this day</div>';return}
   const dayId=selDay;
   map=L.map(el,{zoomControl:false,dragging:!L.Browser.mobile,scrollWheelZoom:false,tap:false}).setView(pts[0].ll,12);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(map);
+  (MAPBOX_TOKEN
+    ?L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/{z}/{x}/{y}@2x?access_token="+MAPBOX_TOKEN,{tileSize:512,zoomOffset:-1,attribution:"© Mapbox © OpenStreetMap",maxZoom:20})
+    :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19})).addTo(map);
   pts.forEach(p=>{
     const done=get("stop",p.s.id).done;
     L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="pin ${done?"d":""}">${p.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]})})
@@ -433,6 +434,7 @@ async function onFile(e){
   D=await (await fetch("data.json")).json();
   D.places=D.places.map(([name,address,tag,description])=>({name,address,tag,description}));
   selDay=defaultDay();
+  try{const r=await fetch("/api/config");if(r.ok)MAPBOX_TOKEN=(await r.json()).mapboxToken}catch{}
   await load(); render();
 })();
 </script>
