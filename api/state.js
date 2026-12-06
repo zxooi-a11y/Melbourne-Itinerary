@@ -3,7 +3,7 @@
 // POST /api/state            -> body { kind, item_id, done?, note? } (upsert)
 import { neon } from '@neondatabase/serverless';
 
-const KINDS = new Set(['stop', 'place', 'option']);
+const KINDS = new Set(['stop', 'place', 'option', 'photo']);
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'invalid kind or item_id' });
       }
       const done = typeof b.done === 'boolean' ? b.done : null;
-      const note = typeof b.note === 'string' ? b.note.slice(0, 2000) : null;
+      const note = typeof b.note === 'string' ? b.note.slice(0, b.kind === 'photo' ? 600 : 2000) : null;
       // COALESCE keeps the existing value when a field is not supplied.
       await sql`
         insert into item_state (kind, item_id, done, note)

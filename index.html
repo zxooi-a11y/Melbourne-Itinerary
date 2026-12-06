@@ -154,6 +154,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px
 .btn{border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;text-align:center;background:var(--g2);color:#fff;display:block;text-decoration:none;width:100%}
 .btn.lime{background:var(--lime);color:var(--g3)}
 .btn.off{background:var(--soft);color:var(--mut)}
+.pvw{position:relative}
+.cam{position:absolute;top:6px;left:6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:#ffffffd9;color:var(--g2);display:grid;place-items:center;cursor:pointer}
 .pcard .pv{position:relative;display:block;height:84px;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--g2);text-decoration:none}
 .pcard .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pcard .pv .fb{position:absolute;inset:0;display:grid;place-items:center}
@@ -413,8 +415,10 @@ const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img3")||"{}")}ca
 function prev(p){
   const L=(D.links||{})[p.name], inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
   const att=`data-n="${esc(p.name)}"`;
-  return L?`<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" ${att} aria-label="${esc(p.name)}">${inner}</a>`
-          :`<div class="pv" ${att}>${inner}</div>`;
+  const ov=get("photo",p.name).note;
+  const cam=`<button class="cam" data-act="photo" data-id="${esc(p.name)}" aria-label="Set photo">${ico("camera",16)}</button>`;
+  return `<div class="pvw">${cam}`+(L?`<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" ${att} aria-label="${esc(p.name)}">${inner}</a>`
+          :`<div class="pv" ${att}>${inner}</div>`)+"</div>";
 }
 async function fillPreviews(){
   const els=[...document.querySelectorAll(".pv[data-n]")];
@@ -423,6 +427,8 @@ async function fillPreviews(){
   const work=async()=>{
     while(i<els.length){
       const a=els[i++],n=a.dataset.n,pl=D.places.find(x=>x.name===n);if(!pl)continue;
+      const ov=get("photo",n).note;
+      if(ov){show(a,ov);continue}
       if(!(n in IMG)){
         try{const L=(D.links||{})[n];
           const r=await fetch(`/api/preview?name=${encodeURIComponent(n)}&tag=${encodeURIComponent(pl.tag)}&addr=${encodeURIComponent(pl.address)}${L&&L.type==="web"?"&url="+encodeURIComponent(L.url):""}`);
@@ -482,6 +488,14 @@ document.addEventListener("click",async e=>{
   else if(a==="goto"){tab=el.dataset.tab;render();scrollTo(0,0)}
   else if(a==="day"){selDay=id;render();scrollTo(0,0)}
   else if(a==="filter"){placeFilter=el.dataset.tag;render()}
+  else if(a==="photo"){
+    const cur=get("photo",id).note||"";
+    const v=prompt("Paste an image address (https://…). Leave empty to go back to the automatic photo.",cur);
+    if(v===null)return;
+    const u=v.trim();
+    if(u&&!/^https:\/\/\S+$/i.test(u))return toast("Use a full https:// image address");
+    await save("photo",id,{note:u}); render(true); toast(u?"Photo saved":"Photo reset");
+  }
   else if(a==="toggle"){
     const kind=el.dataset.kind,done=!get(kind,id).done;
     await save(kind,id,{done}); render(true); toast(done?"Marked done":"Unmarked");
