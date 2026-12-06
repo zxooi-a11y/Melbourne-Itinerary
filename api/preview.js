@@ -92,5 +92,6 @@ export default async function handler(req, res) {
   if (!img && url) img = await ogImage(url);
   if (!img && NOWIKI.has(tag)) img = await reviewPhoto(name.replace(/\s*\(.*?\)\s*/g, ' '), addr);
   if (!img && !NOWIKI.has(tag)) img = await wikiImage(name);
+  if (!img) res.setHeader('Cache-Control', 'public, s-maxage=60');
   res.status(200).json({ img });
 }
