@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Melbourne Itinerary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#b6f03a; --lime-d:#a3e022; --tint:#eefad7; --ink:#111; --mut:#6b7280;
+  --bg:#e9e9ee; --card:#fff; --soft:#f3f4f6; --line:#e5e7eb; --red:#ef4444;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+#app{width:100%;max-width:430px;height:100dvh;background:#fff;position:relative;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:500px){#app{height:min(900px,96dvh);margin:2dvh 0;border-radius:44px;border:10px solid #111;box-shadow:0 20px 60px #0003}}
+main{flex:1;overflow-y:auto;padding:20px 20px 120px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center;font-weight:700;font-size:14px}
+.top b{font-weight:600;font-size:15px}
+.sync{margin-left:auto;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.dot.off{background:#f59e0b}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+h2{font-size:17px;font-weight:700;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-weight:500;color:#4d7c0f;font-size:13px}
+.banner{background:#111;color:#fff;border-radius:20px;padding:12px;display:flex;align-items:center;gap:12px}
+.banner .ic{width:40px;height:40px;border-radius:12px;background:var(--lime);color:#111;display:grid;place-items:center;font-size:20px;flex:none}
+.banner .tx{flex:1;min-width:0}
+.banner .tx b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner .tx span{font-size:12px;color:#bbb}
+.pill{background:var(--lime);color:#111;font-weight:700;font-size:14px;border-radius:999px;padding:10px 16px}
+.pill.dark{background:#111;color:#fff}
+.pill.block{display:block;width:100%;padding:15px;border-radius:16px;font-size:15px}
+.pill.done{background:#e5e7eb;color:#6b7280}
+.hero{background:var(--lime);border-radius:26px;padding:18px;margin-top:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:22px solid #ffffff30}
+.hero .lbl{font-size:13px;font-weight:500}
+.hero .big{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:6px 0 10px}
+.hero .big small{font-size:16px;font-weight:600;margin-left:4px}
+.bar{height:8px;background:#fff8;border-radius:9px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:#111;border-radius:9px;transition:width .4s}
+.hero .sub{font-size:13px;font-weight:500;margin-bottom:16px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.quick span{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px}
+.chk{width:28px;height:28px;border-radius:50%;border:2px solid #cfd4dc;flex:none;display:grid;place-items:center;font-size:15px;font-weight:700;color:#111}
+.chk.on{background:var(--lime);border-color:var(--lime)}
+.stop{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.stop.done{background:var(--tint);border-color:#d9efae}
+.stop.done .ttl{text-decoration:line-through;opacity:.55}
+.stop.next{border:2px solid var(--lime);background:#f8fde9}
+.stop .body{flex:1;min-width:0}
+.time{display:inline-block;background:var(--lime);font-weight:700;font-size:11px;border-radius:8px;padding:3px 8px;margin-bottom:6px}
+.ttl{font-weight:600;font-size:15px;line-height:1.3}
+.nt{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.links{display:flex;gap:14px;margin-top:8px;font-size:12px;font-weight:600}
+.links a,.links button{color:#3f6212;text-decoration:none}
+textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13px;resize:vertical;min-height:60px;background:#fafafa}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:0 -20px 12px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;text-align:center;line-height:1.15}
+.chip.on{background:#111;color:#fff}
+.chip.day{border-radius:16px;min-width:56px}
+.chip small{display:block;font-weight:500;opacity:.7;font-size:11px}
+.stampcard{background:var(--lime);border-radius:26px;padding:18px;margin-bottom:16px}
+.stampcard .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:14px}
+.stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-bottom:12px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #0006;display:block}
+.stamps i.on{background:#111;border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{background:var(--tint);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pcard.v{background:#f3f4f6}
+.pcard .em{background:#fff8;border-radius:16px;height:72px;display:grid;place-items:center;font-size:30px}
+.pcard b{font-size:14px;line-height:1.25}
+.pcard .tag{font-size:11px;color:var(--mut);font-weight:500}
+.pcard p{font-size:12px;color:#4b5563;line-height:1.35;flex:1}
+.pcard .pill{padding:9px;text-align:center;font-size:13px}
+.pcard .links{margin-top:0;justify-content:space-between}
+.opt{border-radius:20px;border:1px solid var(--line);padding:14px;margin-bottom:10px;background:#fff}
+.opt.sel{background:var(--tint);border-color:var(--lime)}
+.price{display:inline-block;background:#111;color:#fff;border-radius:8px;font-size:12px;font-weight:600;padding:3px 8px;margin:6px 0}
+.gsub{font-size:13px;color:var(--mut);margin:-6px 0 10px}
+nav{position:absolute;left:14px;right:14px;bottom:14px;height:68px;background:#fff;border-radius:34px;box-shadow:0 6px 30px #0002;display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1fr;align-items:center;padding:0 6px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#6b7280;padding:6px 0;border-radius:18px}
+nav button span{font-size:20px;line-height:1}
+nav button.on{color:#111}
+nav button.on span{background:var(--lime);border-radius:12px;padding:4px 10px}
+nav .mid{position:relative}
+nav .mid i{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:var(--lime);border:5px solid #fff;display:grid;place-items:center;font-size:26px;font-style:normal;box-shadow:0 0 24px #b6f03aaa}
+nav .mid em{font-style:normal;margin-top:34px;color:#111}
+.empty{text-align:center;color:var(--mut);padding:30px 0;font-size:14px}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);background:#111;color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="nav"></nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const EMOJI={"Bakery":"🥐","Cafe":"☕","Restaurant":"🍜","Shopping":"🛍️","Landmark":"🏛️","Parks & Beaches":"🏖️","Wildlife & Nature":"🐧","Winery & Drinks":"🍷","Neighbourhood":"🏘️","Attraction":"🍒","Theatre":"🎭","Transport":"✈️","Hotel":"🏨","Other":"⛪"};
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mapUrl=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+(/VIC|Australia/.test(a)?"":", Melbourne"));
+
+let D, state={}, tab="home", selDay=null, placeFilter="All", online=true;
+const key=(k,id)=>k+":"+id;
+const get=(k,id)=>state[key(k,id)]||{done:false,note:""};
+
+// ---------- persistence: Neon via /api/state, localStorage as fallback ----------
+function saveLocal(){localStorage.setItem("mel-state",JSON.stringify(state))}
+async function load(){
+  try{state=JSON.parse(localStorage.getItem("mel-state")||"{}")}catch{state={}}
+  try{
+    const r=await fetch("/api/state");
+    if(!r.ok)throw 0;
+    const {rows}=await r.json();
+    state={};
+    rows.forEach(x=>state[key(x.kind,x.item_id)]={done:x.done,note:x.note});
+    saveLocal(); online=true;
+  }catch{online=false}
+}
+let noteTimers={};
+async function save(kind,id,patch){
+  const cur=get(kind,id);
+  state[key(kind,id)]={...cur,...patch};
+  saveLocal();
+  try{
+    const r=await fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,item_id:id,...patch})});
+    if(!r.ok)throw 0; online=true;
+  }catch{online=false}
+  const s=$(".sync");if(s)s.innerHTML=syncHtml();
+}
+const syncHtml=()=>`<span class="dot ${online?"":"off"}"></span>${online?"Saved to Neon":"Offline · saved on device"}`;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1600)}
+
+// ---------- helpers ----------
+const iso=d=>d.toISOString().slice(0,10);
+const todayIso=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayLabel=d=>{const t=parse(d.date);return DOW[t.getDay()]+" "+t.getDate()+" "+MON[t.getMonth()]};
+const placeOf=n=>D.places.find(p=>p.name===n);
+const allStops=()=>D.days.flatMap(d=>d.stops.map((s,i)=>({...s,id:d.id+"-"+i,day:d})));
+function currentDay(){
+  const t=todayIso();
+  return D.days.find(d=>d.date===t)||D.days.find(d=>d.date>t)||D.days[D.days.length-1];
+}
+const greeting=()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"};
+const header=()=>`<div class="top"><div class="logo">M</div><b>Melbourne Trip</b><div class="sync">${syncHtml()}</div></div>`;
+
+function stopCard(s,next){
+  const st=get("stop",s.id),p=s.place?placeOf(s.place):null;
+  const addr=p?p.address:null;
+  return `<div class="stop ${st.done?"done":""} ${next?"next":""}">
+    <button class="chk ${st.done?"on":""}" data-act="toggle" data-kind="stop" data-id="${s.id}" aria-label="Mark done">${st.done?"✓":""}</button>
+    <div class="body">
+      ${s.time?`<span class="time">${esc(s.time)}</span>`:""}
+      <div class="ttl">${esc(s.title)}</div>
+      ${s.notes?`<div class="nt">${esc(s.notes)}</div>`:""}
+      ${p?`<div class="nt">${EMOJI[p.tag]||"📍"} ${esc(p.description)}</div>`:""}
+      <div class="links">
+        ${addr?`<a href="${mapUrl(addr)}" target="_blank" rel="noopener">📍 Directions</a>`:""}
+        <button data-act="note" data-id="${s.id}">✎ ${st.note?"Edit note":"Add note"}</button>
+      </div>
+      ${st.note?`<div class="nt" style="color:#111">“${esc(st.note)}”</div>`:""}
+      <div id="ne-${s.id}"></div>
+    </div></div>`;
+}
+
+// ---------- views ----------
+function home(){
+  const day=currentDay(), stops=allStops(), total=stops.length;
+  const done=stops.filter(s=>get("stop",s.id).done).length;
+  const ds=stops.filter(s=>s.day.id===day.id);
+  const next=ds.find(s=>!get("stop",s.id).done);
+  const pct=Math.round(done/total*100);
+  const visited=D.places.filter(p=>get("place",p.name).done).length;
+  const n=parse(day.date), isToday=day.date===todayIso();
+  return header()+`<h1>${greeting()}, Aaron</h1>
+  ${next?`<div class="banner"><div class="ic">📍</div><div class="tx"><b>${esc(next.title)}</b><span>${isToday?"Up next today":"Next day"}${next.time?" · "+esc(next.time):""}</span></div><button class="pill" data-act="toggle" data-kind="stop" data-id="${next.id}">Done</button></div>`
+  :`<div class="banner"><div class="ic">🎉</div><div class="tx"><b>All done for this day</b><span>Nice work</span></div></div>`}
+  <div class="hero"><div class="lbl">Trip progress</div>
+    <div class="big">${done}<small>/ ${total} stops</small></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="sub">${visited} places stamped · ${pct}% of the itinerary done</div>
+    <button class="pill dark block" data-act="goto" data-tab="days">▦ Open day plan</button></div>
+  <div class="quick">
+    <button data-act="goto" data-tab="days"><span>🗓️</span>Days</button>
+    <button data-act="goto" data-tab="places"><span>🎟️</span>Stamps</button>
+    <button data-act="goto" data-tab="trips"><span>🚌</span>Tours</button>
+    <button data-act="ideas"><span>💡</span>Ideas</button></div>
+  <h2>${isToday?"Today":"Coming up"} · ${dayLabel(day)}<small data-act="goto" data-tab="days" style="cursor:pointer">See all</small></h2>
+  ${day.theme?`<div class="gsub">${esc(day.theme)}</div>`:""}
+  ${ds.map(s=>stopCard(s,next&&s.id===next.id)).join("")}`;
+}
+
+function days(){
+  if(!selDay)selDay=currentDay().id;
+  const day=D.days.find(d=>d.id===selDay);
+  const stops=allStops().filter(s=>s.day.id===day.id);
+  const next=stops.find(s=>!get("stop",s.id).done);
+  return header()+`<h1>Itinerary</h1>
+  <div class="chips">${D.days.map(d=>{const t=parse(d.date);return `<button class="chip day ${d.id===selDay?"on":""}" data-act="day" data-id="${d.id}">${DOW[t.getDay()]}<small>${t.getDate()} ${MON[t.getMonth()]}</small></button>`}).join("")}</div>
+  <div class="gsub">${day.theme?esc(day.theme):dayLabel(day)}</div>
+  ${stops.map(s=>stopCard(s,next&&s.id===next.id)).join("")}`;
+}
+
+function places(){
+  const tags=["All",...new Set(D.places.map(p=>p.tag))];
+  const list=D.places.filter(p=>placeFilter==="All"||p.tag===placeFilter);
+  const vis=D.places.filter(p=>get("place",p.name).done).length, goal=24;
+  return header()+`<h1>Places</h1>
+  <div class="stampcard"><div class="hd"><span>Stamp card</span><span>${vis}/${D.places.length}</span></div>
+    <div class="stamps">${Array.from({length:goal},(_,i)=>`<i class="${i<vis?"on":""}"></i>`).join("")}</div>
+    <div style="font-size:13px;font-weight:500">${vis>=goal?"Card complete! 🎉":(goal-vis)+" more stamps to fill the card"}</div></div>
+  <div class="chips">${tags.map(t=>`<button class="chip ${t===placeFilter?"on":""}" data-act="filter" data-tag="${esc(t)}">${t==="All"?"All":(EMOJI[t]||"")+" "+esc(t)}</button>`).join("")}</div>
+  <div class="grid">${list.map(p=>{const v=get("place",p.name).done;return `<div class="pcard ${v?"v":""}">
+    <div class="em">${EMOJI[p.tag]||"📍"}</div><b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p>
+    <div class="links"><a href="${mapUrl(p.address)}" target="_blank" rel="noopener">📍 Map</a></div>
+    <button class="pill ${v?"done":""}" data-act="toggle" data-kind="place" data-id="${esc(p.name)}">${v?"✓ Stamped":"Stamp it"}</button></div>`}).join("")}</div>`;
+}
+
+function trips(){
+  return header()+`<h1>Tours & tickets</h1>`+D.options.map(g=>`<h2>${esc(g.group)}</h2><div class="gsub">${esc(g.sub)}</div>`+g.items.map(o=>{const sel=get("option",o.id).done;return `<div class="opt ${sel?"sel":""}">
+    <div class="row"><b style="flex:1;font-size:15px">${esc(o.label)}</b>${sel?"<span>✅</span>":""}</div>
+    <span class="price">${esc(o.price)}</span><div class="nt">${esc(o.details)}</div>
+    <div class="links"><a href="${esc(o.url)}" target="_blank" rel="noopener">↗ Open booking page</a></div>
+    <button class="pill ${sel?"done":"dark"} block" style="margin-top:12px" data-act="opt" data-id="${o.id}" data-group="${esc(g.group)}">${sel?"Booked / chosen ✓":"Mark as chosen"}</button></div>`}).join("")).join("");
+}
+
+function render(){
+  const v={home,days,places,trips}[tab]();
+  const m=$("#view"),y=m.scrollTop;m.innerHTML=v;m.scrollTop=y;
+  $("#nav").innerHTML=[["home","🏠","Home"],["days","🗓️","Days"],["go","🧭","Go"],["places","🎟️","Places"],["trips","🚌","Tours"]]
+   .map(([t,i,l])=>t==="go"?`<button class="mid" data-act="go"><i>${i}</i><em>${l}</em></button>`:`<button class="${tab===t?"on":""}" data-act="goto" data-tab="${t}"><span>${i}</span>${l}</button>`).join("");
+}
+
+// ---------- events ----------
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-act]"); if(!el)return;
+  const a=el.dataset.act, id=el.dataset.id;
+  if(a==="goto"){tab=el.dataset.tab;render();$("#view").scrollTop=0}
+  else if(a==="day"){selDay=id;render()}
+  else if(a==="filter"){placeFilter=el.dataset.tag;render()}
+  else if(a==="toggle"){
+    const kind=el.dataset.kind,done=!get(kind,id).done;
+    await save(kind,id,{done}); render(); toast(done?"Marked done ✓":"Unmarked");
+  }
+  else if(a==="opt"){
+    const g=D.options.find(x=>x.group===el.dataset.group);
+    const on=!get("option",id).done;
+    if(on) for(const o of g.items) if(o.id!==id&&get("option",o.id).done) save("option",o.id,{done:false});
+    await save("option",id,{done:on}); render(); toast(on?"Choice saved":"Choice cleared");
+  }
+  else if(a==="note"){
+    const box=$("#ne-"+id); if(!box)return;
+    if(box.innerHTML){box.innerHTML="";return}
+    box.innerHTML=`<textarea placeholder="Booking refs, reminders…">${esc(get("stop",id).note)}</textarea>`;
+    const ta=box.querySelector("textarea");ta.focus();
+    ta.addEventListener("input",()=>{clearTimeout(noteTimers[id]);noteTimers[id]=setTimeout(()=>{save("stop",id,{note:ta.value});toast("Note saved")},600)});
+    ta.addEventListener("blur",()=>{clearTimeout(noteTimers[id]);if(ta.value!==get("stop",id).note){save("stop",id,{note:ta.value}).then(render)}else render()});
+  }
+  else if(a==="ideas"){toast("Ideas: "+D.ideas.join(" · "))}
+  else if(a==="go"){
+    const day=currentDay(),next=allStops().filter(s=>s.day.id===day.id).find(s=>!get("stop",s.id).done&&s.place);
+    const p=next&&placeOf(next.place);
+    if(p)window.open(mapUrl(p.address),"_blank","noopener"); else toast("No mapped stop left today");
+  }
+});
+
+(async()=>{
+  D=await (await fetch("data.json")).json();
+  D.places=D.places.map(([name,address,tag,description])=>({name,address,tag,description}));
+  await load(); render();
+})();
+</script>
+</body>
+</html>
