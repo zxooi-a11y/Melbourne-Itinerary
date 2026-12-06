@@ -22,7 +22,11 @@ async function ogImage(site) {
       for (const m of tags) {
         if (new RegExp(`(property|name)=["']${key}(:secure_url)?["']`, 'i').test(m)) {
           const c = m.match(/content=["']([^"']+)["']/i);
-          if (c) return new URL(c[1].replace(/&amp;/g, '&'), r.url).href;
+          if (c) {
+            const href = new URL(c[1].replace(/&amp;/g, '&'), r.url).href.replace(/^http:/, 'https:');
+            if (/logo|favicon|icon|placeholder/i.test(href.split('?')[0])) continue; // want a photo, not a logo
+            return href;
+          }
         }
       }
     }
