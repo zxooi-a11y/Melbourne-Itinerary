@@ -413,13 +413,11 @@ function screen(kicker,title,body){
 }
 const TRIED=new Set();
 const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img4")||"{}")}catch{return{}}})();
+const storeUrl=p=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(`${p.name} ${p.address} storefront exterior entrance`);
 function prev(p){
-  const L=(D.links||{})[p.name], inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
-  const att=`data-n="${esc(p.name)}"`;
-  const ov=get("photo",p.name).note;
+  const inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
   const cam=`<button class="cam" data-act="photo" data-id="${esc(p.name)}" aria-label="Set photo">${ico("camera",16)}</button>`;
-  return `<div class="pvw">${cam}`+(L?`<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" ${att} aria-label="${esc(p.name)}">${inner}</a>`
-          :`<div class="pv" ${att}>${inner}</div>`)+"</div>";
+  return `<div class="pvw">${cam}<a class="pv" href="${esc(storeUrl(p))}" target="_blank" rel="noopener" data-n="${esc(p.name)}" aria-label="${esc(p.name)} storefront photos">${inner}</a></div>`;
 }
 async function fillPreviews(){
   const els=[...document.querySelectorAll(".pv[data-n]")];
