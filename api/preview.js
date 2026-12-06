@@ -45,6 +45,24 @@ async function wikiImage(name) {
   return null;
 }
 
+// Free storefront photos: find the venue's review page (Broadsheet / Time Out / Concrete Playground) and use its lead photo.
+const REVIEW_SITES = /^(www\.)?(broadsheet\.com\.au|timeout\.com|concreteplayground\.com|theurbanlist\.com|whatson\.melbourne\.vic\.gov\.au)$/;
+async function reviewPhoto(name, addr) {
+  try {
+    const q = encodeURIComponent(`${name} Melbourne ${addr.split(',')[0]} broadsheet OR timeout OR concreteplayground`);
+    const r = await get(`https://html.duckduckgo.com/html/?q=${q}`, 7000);
+    const html = await r.text();
+    const hits = [...html.matchAll(/href="[^"]*uddg=([^"&]+)/g)].map((m) => decodeURIComponent(m[1]));
+    for (const h of hits.slice(0, 8)) {
+      let u; try { u = new URL(h); } catch { continue; }
+      if (!REVIEW_SITES.test(u.hostname)) continue;
+      const img = await ogImage(u.href);
+      if (img) return img;
+    }
+  } catch {}
+  return null;
+}
+
 // Google Places (New): first photo of the matching place. Needs GOOGLE_MAPS_API_KEY (Places API (New) enabled).
 async function googlePhoto(query) {
   const key = process.env.GOOGLE_MAPS_API_KEY;
@@ -72,6 +90,7 @@ export default async function handler(req, res) {
   const addr = typeof req.query.addr === 'string' ? req.query.addr.slice(0, 200) : '';
   let img = await googlePhoto(`${name}, ${addr}`.replace(/\s*\(.*?\)\s*/g, ' '));
   if (!img && url) img = await ogImage(url);
+  if (!img && NOWIKI.has(tag)) img = await reviewPhoto(name.replace(/\s*\(.*?\)\s*/g, ' '), addr);
   if (!img && !NOWIKI.has(tag)) img = await wikiImage(name);
   res.status(200).json({ img });
 }
