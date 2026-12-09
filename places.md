@@ -107,7 +107,7 @@
 - **Yering Farm Wines**: 19-21 St Huberts Rd, Yering VIC 3770
 - **Tokar Estate**: 6 Maddens Ln, Coldstream VIC 3770
 - **Domaine Chandon**: 727 Maroondah Hwy, Coldstream VIC 3770
-- **Four Pillars Gin Distillery**: 2 Lilydale Rd, Healesville VIC 3777
+- **Four Pillars Gin**: 2 Lilydale Rd, Healesville VIC 3777
 - **Watts River Brewing**: 7 Hunter Rd, Healesville VIC 3777
 - **Payten & Jones**: 3 Lilydale Rd, Healesville VIC 3777
 - **Yarrawood Estate**: 1275 Melba Hwy, Yarra Glen VIC 3775

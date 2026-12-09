@@ -179,8 +179,8 @@
     },
     {
      "time": "1:45 PM",
-     "title": "Choice: gin, wine or beer",
-     "place": "Four Pillars Gin Distillery",
+     "title": "Choice: Four Pillars Gin, wine or beer",
+     "place": "Four Pillars Gin",
      "notes": "The group splits here. Gin: gin & tonic paddles at Four Pillars Gin. Wine: wine tasting at Payten & Jones, across the road. Beer: beer tasting at Watts River Brewing (closed Tuesday and Wednesday). You go where you booked (wine or gin). Switching to gin costs $10 extra, and the brewery is also $10 more. Pay via the QR code on the day."
     },
     {
@@ -738,7 +738,7 @@
    "Sparkling wine house; optional tour lunch (own expense)"
   ],
   [
-   "Four Pillars Gin Distillery",
+   "Four Pillars Gin",
    "2 Lilydale Rd, Healesville VIC 3777",
    "Winery & Drinks",
    "Craft gin, copper bar and G&T paddles"
@@ -855,7 +855,7 @@
    -37.6713,
    145.3947
   ],
-  "Four Pillars Gin Distillery": [
+  "Four Pillars Gin": [
    -37.6578,
    145.5123
   ]
@@ -961,7 +961,7 @@
    "url": "https://www.penguins.org.au",
    "type": "web"
   },
-  "Four Pillars Gin Distillery": {
+  "Four Pillars Gin": {
    "url": "https://fourpillars.com",
    "type": "web"
   },
