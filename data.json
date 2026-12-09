@@ -146,29 +146,58 @@
    "date": "2026-12-10",
    "stops": [
     {
-     "time": "8:45 AM",
-     "title": "Day tour pick-up @ Bourke Street",
-     "notes": "Wine, gin, beer/cider, chocolate, cheese"
+     "time": "8:40 AM",
+     "title": "Bus pick-up @ 74 Spring Street",
+     "address": "74 Spring St, Melbourne VIC 3000",
+     "ll": [
+      -37.8118,
+      144.9739
+     ],
+     "notes": "Driver arrives 8:40. Board 8:40–8:45 and depart by 8:55 at the latest. Don't be late, they won't wait. Look for a large white Mitsubishi bus, plate BS09QV. Group of 24 on a 24-seat bus, seats first come first served. The driver is happy to be flexible with the itinerary."
     },
     {
-     "time": "",
-     "title": "2 wineries",
+     "time": "10:00 AM",
+     "title": "Wine & cider tasting @ Yering Farm Wines",
      "place": "Yering Farm Wines"
     },
     {
-     "time": "12–1:45 PM",
-     "title": "Lunch @ Hubert Estate OR Domaine Chandon",
-     "notes": "Lunch not included in tour",
-     "place": "Hubert Estate (St Huberts) - Quarters"
+     "time": "11:00 AM",
+     "title": "Wine tasting @ Tokar Estate",
+     "place": "Tokar Estate"
     },
     {
-     "time": "",
-     "title": "Chocolate / more wine",
-     "place": "The Chocolateries Yarra Valley"
+     "time": "11:55 AM",
+     "title": "Optional drop-off: Chandon Lounge Bar",
+     "place": "Domaine Chandon",
+     "notes": "Only if you want lunch here (the lounge bar, not the restaurant). You get about 80 minutes. At your own expense."
     },
     {
-     "time": "5:00 PM",
-     "title": "Return to Bourke Street"
+     "time": "12:10 PM",
+     "title": "Lunch @ St Huberts Estate / Quarters",
+     "place": "Hubert Estate (St Huberts) - Quarters",
+     "notes": "Lunch at your own expense: everyone orders and pays their own way. Allow $25–35. There is also an Indigenous art museum to explore, and a cellar door wine tasting for $10 if you want it. Menu: see the link in the tour email (click 'Dining Menu')."
+    },
+    {
+     "time": "1:45 PM",
+     "title": "Choice: gin, wine or beer",
+     "place": "Four Pillars Gin Distillery",
+     "notes": "The group splits here. Gin: gin & tonic paddles at Four Pillars Gin. Wine: wine tasting at Payten & Jones, across the road. Beer: beer tasting at Watts River Brewing (closed Tuesday and Wednesday). You go where you booked (wine or gin). Switching to gin costs $10 extra, and the brewery is also $10 more. Pay via the QR code on the day."
+    },
+    {
+     "time": "2:45 PM",
+     "title": "Chocolate tasting @ Yarra Valley Chocolaterie",
+     "place": "The Chocolateries Yarra Valley",
+     "notes": "Chocolate tasting, then time to get ice cream or coffee to end the day. Alternative: the driver can drop you at Yarrawood Estate instead, to end the day with wine or a local beer (own expense)."
+    },
+    {
+     "time": "4:50–5:10 PM",
+     "title": "Back in Melbourne @ 74 Spring Street",
+     "address": "74 Spring St, Melbourne VIC 3000",
+     "ll": [
+      -37.8118,
+      144.9739
+     ],
+     "notes": "Depart the Yarra Valley around 4:00 PM. Dropped off at the same pick-up spot."
     }
    ],
    "title": "Yarra Valley Wine Trail"
@@ -817,6 +846,18 @@
   "CIEL Cafe": [
    -37.8262,
    144.9598
+  ],
+  "Tokar Estate": [
+   -37.7,
+   145.401
+  ],
+  "Domaine Chandon": [
+   -37.6713,
+   145.3947
+  ],
+  "Four Pillars Gin Distillery": [
+   -37.6578,
+   145.5123
   ]
  },
  "links": {
