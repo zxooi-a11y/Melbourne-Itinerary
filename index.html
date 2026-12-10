@@ -157,6 +157,14 @@ textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px
 .btn{border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;text-align:center;background:var(--g2);color:#fff;display:block;text-decoration:none;width:100%}
 .btn.lime{background:var(--lime);color:var(--g3)}
 .btn.off{background:var(--soft);color:var(--mut)}
+.pcard .info{display:flex;flex-direction:column;gap:6px;flex:1;cursor:pointer}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchip{border-radius:14px;padding:8px 12px;background:#fff;font-weight:800;font-size:13px;color:var(--g2);box-shadow:0 1px 6px #1b44301a;display:flex;flex-direction:column;align-items:center;min-width:54px}
+.dchip small{font-size:10px;font-weight:700;color:var(--mut)}
+.dchip.on{background:var(--lime);color:var(--g3)}
+.sact{display:flex;gap:18px;justify-content:center;margin-top:4px}
+.sact button{font-weight:800;font-size:14px;color:var(--g2);padding:8px 4px}
+.sact .danger{color:#a33}
 .pvw{position:relative}
 .cam{position:absolute;top:6px;left:6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:#ffffffd9;color:var(--g2);display:grid;place-items:center;cursor:pointer}
 .pcard .pv{position:relative;display:block;height:84px;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--g2);text-decoration:none}
@@ -224,7 +232,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const mapUrl=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+(/VIC|Australia/.test(a)?"":", Melbourne"));
 
 const placeUrl=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name.replace(/\s*\(.*?\)\s*/g," ").trim()+", "+p.address);
-let customPlaces=[], MAPBOX_TOKEN=null, custom=[], order={}, suggs=[], addDraft=null, suggT=null, D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
+let editPlaceId=null, customPlaces=[], MAPBOX_TOKEN=null, custom=[], order={}, suggs=[], addDraft=null, suggT=null, D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
 const open=new Set(), routeCache={}, noteTimers={};
 const key=(k,id)=>k+":"+id;
 const get=(k,id)=>state[key(k,id)]||{done:false,note:""};
@@ -427,10 +435,8 @@ const TRIED=new Set();
 const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img4")||"{}")}catch{return{}}})();
 function prev(p){
   const L=(D.links||{})[p.name], inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
-  const att=`data-n="${esc(p.name)}"`;
-  const cam=`<button class="cam" data-act="photo" data-id="${esc(p.name)}" aria-label="Set photo">${ico("camera",16)}</button>`+(p.custom?`<button class="rm" data-act="placerm" data-id="${esc(p.id)}" aria-label="Remove place">${ico("trash",16)}</button>`:"");
-  return `<div class="pvw">${cam}`+(L?`<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" ${att} aria-label="${esc(p.name)} ${L.type==="ig"?"Instagram":"website"}">${inner}</a>`
-          :`<div class="pv" ${att}>${inner}</div>`)+"</div>";
+  const href=L?L.url:"https://www.google.com/search?q="+encodeURIComponent(`${p.name} ${p.address} official website OR instagram`);
+  return `<a class="pv" href="${esc(href)}" target="_blank" rel="noopener" data-n="${esc(p.name)}" aria-label="${esc(p.name)} ${L&&L.type==="ig"?"Instagram":"website"}">${inner}</a>`;
 }
 async function fillPreviews(){
   const els=[...document.querySelectorAll(".pv[data-n]")];
@@ -464,7 +470,7 @@ function places(){
   <button class="addbtn" data-act="placeopen" style="margin:14px 0 0">${ico("plus")}Add a place</button>
   <div class="chips">${tags.map(t=>`<button class="chip ${t===placeFilter?"on":""}" data-act="filter" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
   <div class="grid">${list.map(p=>{const v=get("place",p.name).done;return `<div class="pcard ${v?"v":""}">
-    ${prev(p)}<b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p>
+    ${prev(p)}<div class="info" data-act="placeinfo" data-id="${esc(p.name)}"><b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p></div>
     <div class="act"><button class="btn ${v?"off":""}" data-act="toggle" data-kind="place" data-id="${esc(p.name)}">${v?"Stamped":"Stamp it"}</button>
     <a class="mapb" href="${placeUrl(p)}" target="_blank" rel="noopener" aria-label="Open in Maps" title="Open in Maps">${ico("nav")}</a></div></div>`}).join("")}</div>`);
 }
@@ -502,6 +508,7 @@ document.addEventListener("click",async e=>{
   else if(a==="day"){selDay=id;render();scrollTo(0,0)}
   else if(a==="filter"){placeFilter=el.dataset.tag;render()}
   else if(a==="photo"){
+    $("#modal").classList.remove("show");
     const cur=get("photo",id).note||"";
     const v=prompt("Paste an image address (https://…). Leave empty to go back to the automatic photo.",cur);
     if(v===null)return;
@@ -537,12 +544,16 @@ document.addEventListener("click",async e=>{
   const a=el.dataset.act,id=el.dataset.id;
   if(a==="addopen"){openAdd()}
   else if(a==="placeopen"){openPlace()}
+  else if(a==="placeinfo"){openPlaceInfo(id)}
+  else if(a==="placeedit"){openPlace(customPlaces.find(c=>c.id===id))}
+  else if(a==="placeupdate"){await updatePlace()}
+  else if(a==="placeday"){await addPlaceToDay(id,el.dataset.day)}
   else if(a==="placesave"){await savePlace()}
   else if(a==="placerm"){
     if(!confirm("Remove this place from your list?"))return;
     try{
       const r=await fetch("/api/places?id="+id,{method:"DELETE"}); if(!r.ok)throw 0;
-      customPlaces=customPlaces.filter(c=>c.id!==id); applyCustomPlaces(); render(true); toast("Place removed");
+      customPlaces=customPlaces.filter(c=>c.id!==id); applyCustomPlaces(); $("#modal").classList.remove("show"); render(true); toast("Place removed");
     }catch{toast("Could not remove (offline?)")}
   }
   else if(a==="addclose"){$("#modal").classList.remove("show")}
@@ -563,20 +574,69 @@ document.addEventListener("click",async e=>{
     }catch{toast("Could not remove (offline?)")}
   }
 });
-function openPlace(){
-  addDraft={address:null,ll:null}; suggs=[];
+function openPlace(c){
+  editPlaceId=c?c.id:null;
+  addDraft=c?{address:c.address||null,ll:c.lat!=null?[c.lat,c.lng]:null}:{address:null,ll:null}; suggs=[];
   const tags=[...new Set(D.places.map(p=>p.tag))].sort();
   $("#modal").innerHTML=`<div class="mback" data-act="addclose"></div><div class="msheet"><div class="grab"></div>
-    <h3>Add a place</h3>
-    <label class="fl">Name<input id="a-title" autocomplete="off" placeholder="Search a place or type a name"></label>
-    <div id="a-sugg"></div><div class="picked" id="a-picked"></div>
-    <label class="fl">Category<input id="p-tag" list="p-tags" autocomplete="off" placeholder="e.g. Cafe, Landmark" value="Cafe"></label>
+    <h3>${c?"Edit place":"Add a place"}</h3>
+    <label class="fl">Name<input id="a-title" autocomplete="off" placeholder="Search a place or type a name" value="${c?esc(c.name):""}"></label>
+    <div id="a-sugg"></div><div class="picked ${c&&c.address?"on":""}" id="a-picked">${c&&c.address?"📍 "+esc(c.address):""}</div>
+    <label class="fl">Category<input id="p-tag" list="p-tags" autocomplete="off" placeholder="e.g. Cafe, Landmark" value="${c?esc(c.tag):"Cafe"}"></label>
     <datalist id="p-tags">${tags.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
-    <label class="fl">Description<input id="p-desc" autocomplete="off" placeholder="Optional, e.g. best flat white"></label>
-    <label class="fl">Website or Instagram<input id="p-url" type="url" autocomplete="off" placeholder="Optional, https://…"></label>
-    <button class="donebtn" data-act="placesave">${ico("plus",18)}Add to places</button></div>`;
+    <label class="fl">Description<input id="p-desc" autocomplete="off" placeholder="Optional, e.g. best flat white" value="${c?esc(c.description):""}"></label>
+    <label class="fl">Website or Instagram<input id="p-url" type="url" autocomplete="off" placeholder="Optional, https://…" value="${c?esc(c.url):""}"></label>
+    <button class="donebtn" data-act="${c?"placeupdate":"placesave"}">${ico(c?"check":"plus",18)}${c?"Save changes":"Add to places"}</button></div>`;
   $("#modal").classList.add("show");
-  setTimeout(()=>$("#a-title")?.focus(),50);
+  if(!c)setTimeout(()=>$("#a-title")?.focus(),50);
+}
+function openPlaceInfo(name){
+  editPlaceId=null;
+  const p=D.places.find(x=>x.name===name); if(!p)return;
+  const days=D.days.map(d=>{const t=parse(d.date),has=dayStops(d.id).some(s=>s.title===p.name||s.place===p.name);
+    return `<button class="dchip ${has?"on":""}" data-act="placeday" data-id="${esc(p.name)}" data-day="${d.id}">${t.getDate()}<small>${DOWF[t.getDay()].slice(0,3)}${has?" ✓":""}</small></button>`}).join("");
+  $("#modal").innerHTML=`<div class="mback" data-act="addclose"></div><div class="msheet"><div class="grab"></div>
+    <h3>${esc(p.name)}</h3>
+    <div class="desc" style="margin:-6px 0 0">${esc(p.tag)}${p.address?" · "+esc(p.address):""}</div>
+    <div class="fl">Add to itinerary</div><div class="dchips">${days}</div>
+    <div class="sact"><button data-act="photo" data-id="${esc(p.name)}">Change photo</button>
+      ${p.custom?`<button data-act="placeedit" data-id="${esc(p.id)}">Edit</button><button class="danger" data-act="placerm" data-id="${esc(p.id)}">Remove</button>`:""}</div></div>`;
+  $("#modal").classList.add("show");
+}
+async function addPlaceToDay(name,dayId){
+  const p=D.places.find(x=>x.name===name); if(!p||!dayId)return;
+  if(dayStops(dayId).some(s=>s.title===p.name||s.place===p.name))return toast("Already on that day");
+  const ll=D.coords[p.name]||null;
+  const body={action:"add",stop:{day_id:dayId,title:p.name,time:"",notes:p.description||"",address:p.address||"",lat:ll?ll[0]:null,lng:ll?ll[1]:null}};
+  try{
+    const r=await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json(); if(!r.ok)throw new Error(j.error||"failed");
+    custom.push(j.row); if(order[dayId])order[dayId]=[...order[dayId],j.row.id]; saveOrder();
+    const d=D.days.find(x=>x.id===dayId),t=parse(d.date);
+    $("#modal").classList.remove("show"); render(true);
+    toast(`Added to ${DOWF[t.getDay()].slice(0,3)} ${t.getDate()} ${MONF[t.getMonth()].slice(0,3)}`);
+  }catch(err){toast("Could not add: "+(err.message||"offline"))}
+}
+async function updatePlace(){
+  const id=editPlaceId, old=customPlaces.find(c=>c.id===id); if(!old)return;
+  const name=$("#a-title").value.trim();
+  if(!name)return toast("Enter a name");
+  if(D.places.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase()))return toast("That place is already in your list");
+  const body={id,name,address:addDraft.address||"",tag:$("#p-tag").value.trim()||"Other",description:$("#p-desc").value.trim(),url:$("#p-url").value.trim(),
+    lat:addDraft.ll?addDraft.ll[0]:null,lng:addDraft.ll?addDraft.ll[1]:null};
+  try{
+    const r=await fetch("/api/places",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json(); if(!r.ok)throw new Error(j.error||"failed");
+    if(old.name!==name){
+      delete D.coords[old.name]; if(D.links)delete D.links[old.name];
+      ["place","photo"].forEach(k=>{const ok=key(k,old.name);if(state[ok]){state[key(k,name)]=state[ok];delete state[ok]}}); saveLocal();
+    }
+    customPlaces=customPlaces.map(c=>c.id===id?j.row:c);
+    if(!j.row.url&&D.links)delete D.links[j.row.name];
+    if(j.row.lat==null)delete D.coords[j.row.name];
+    applyCustomPlaces(); editPlaceId=null;
+    $("#modal").classList.remove("show"); render(true); toast("Changes saved");
+  }catch(err){toast("Could not save: "+(err.message||"offline"))}
 }
 async function savePlace(){
   const name=$("#a-title").value.trim();
@@ -587,11 +647,12 @@ async function savePlace(){
   try{
     const r=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const j=await r.json(); if(!r.ok)throw new Error(j.error||"failed");
-    customPlaces.push(j.row); applyCustomPlaces(); placeFilter="All";
+    customPlaces.push(j.row); applyCustomPlaces(); placeFilter="All"; editPlaceId=null;
     $("#modal").classList.remove("show"); render(true); toast("Place added");
   }catch(err){toast("Could not add: "+(err.message||"offline"))}
 }
 function openAdd(){
+  editPlaceId=null;
   const day=D.days.find(d=>d.id===selDay), t=parse(day.date);
   addDraft={address:null,ll:null}; suggs=[];
   $("#modal").innerHTML=`<div class="mback" data-act="addclose"></div><div class="msheet"><div class="grab"></div>
@@ -619,7 +680,7 @@ async function saveAdd(){
 }
 document.addEventListener("input",e=>{
   if(e.target.id==="a-title"){
-    clearTimeout(suggT); addDraft={address:null,ll:null}; $("#a-picked").classList.remove("on");
+    clearTimeout(suggT); if(!editPlaceId){addDraft={address:null,ll:null}; $("#a-picked").classList.remove("on")}
     const q=e.target.value.trim();
     if(q.length<2){$("#a-sugg").innerHTML="";return}
     suggT=setTimeout(()=>suggest(q),250);
