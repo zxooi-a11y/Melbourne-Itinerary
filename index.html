@@ -378,13 +378,25 @@ function fillLegs(uniq,legs){
     if(slot)slot.innerHTML=`<span class="leg">${ico("nav")}${l.t?fmtDur(l.t)+" · "+l.km+" km drive":"~"+l.km+" km straight line"}</span>`;
   });
 }
+function focusMap(id,zoom){
+  if(!map)return;
+  const p=mappedStops().find(x=>x.s.id===id);
+  if(zoom&&p){
+    map.invalidateSize();map.flyTo(p.ll,17,{duration:.8});
+    const w=document.querySelector(".mapwrap");
+    if(w){const r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:"smooth",block:"center"})}
+  }else{
+    const pts=mappedStops().map(x=>x.ll);
+    if(pts.length)map.flyToBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:15,duration:.6});
+  }
+}
 async function drawMap(){
   const el=$("#map"); if(!el||tab!=="trip")return;
   if(map){map.remove();map=null}
   if(!window.L){el.innerHTML='<div class="nomap">Loading map…</div>';return}
   const pts=mappedStops();
   if(!pts.length){el.innerHTML='<div class="nomap">No mapped stops for this day</div>';return}
-  const m=map=L.map(el,{zoomControl:false,dragging:!L.Browser.mobile,scrollWheelZoom:false,tap:false}).setView(pts[0].ll,12);
+  const m=map=L.map(el,{zoomControl:false,dragging:true,scrollWheelZoom:false,tap:false}).setView(pts[0].ll,12);
   (MAPBOX_TOKEN
     ?L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/{z}/{x}/{y}@2x?access_token="+MAPBOX_TOKEN,{tileSize:512,zoomOffset:-1,attribution:"© Mapbox © OpenStreetMap",maxZoom:20})
     :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19})).addTo(m);
@@ -505,6 +517,7 @@ document.addEventListener("click",async e=>{
   if(a==="exp"){
     const li=el.closest(".ev"); li.classList.toggle("open"); open.has(id)?open.delete(id):open.add(id);
     el.setAttribute("aria-expanded",li.classList.contains("open"));
+    focusMap(id,li.classList.contains("open"));
   }
   else if(a==="goto"){tab=el.dataset.tab;render();scrollTo(0,0)}
   else if(a==="day"){selDay=id;render();scrollTo(0,0)}
