@@ -253,8 +253,17 @@ async function load(){
   try{state=JSON.parse(localStorage.getItem("mel-state")||"{}")}catch{state={}}
   try{
     const r=await fetch("/api/state"); if(!r.ok)throw 0;
-    const {rows}=await r.json(); state={};
+    const {rows}=await r.json(); const local=state; state={};
     rows.forEach(x=>state[key(x.kind,x.item_id)]={done:x.done,note:x.note});
+    // push anything that was only saved on this device (e.g. while offline) up to the server
+    const stopIds=new Set(D.days.flatMap(d=>d.stops.map((x,i)=>x.sid||d.id+"-"+i)));
+    Object.entries(local).forEach(([k,v])=>{
+      if(state[k]||!(v&&(v.done||v.note)))return;
+      const j=k.indexOf(":"); if(j<0)return;
+      const kind=k.slice(0,j),id=k.slice(j+1);
+      if(kind==="hide"&&!stopIds.has(id))return;
+      state[k]=v;save(kind,id,{done:!!v.done,note:v.note||""});
+    });
     saveLocal(); online=true;
   }catch{online=false}
   try{const r=await fetch("/api/docs"); if(r.ok)docs=(await r.json()).rows}catch{}
