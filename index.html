@@ -57,6 +57,7 @@ h1{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em;margin
 .gm{position:absolute;right:10px;bottom:22px;z-index:500;background:var(--g2);color:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700;text-decoration:none;display:flex;gap:6px;align-items:center;box-shadow:0 4px 14px #0003}
 .gm svg{width:14px;height:14px}
 .pin{width:30px;height:30px;border-radius:50%;background:var(--g2);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 3px 10px #0004}
+.pin{transition:opacity .25s}.pin.dim{opacity:.3}
 .pin.d{background:var(--lime);color:var(--g3)}
 .leaflet-container{font-family:inherit;background:#dfe6da}
 .leaflet-control-attribution{font-size:9px!important}
@@ -378,15 +379,31 @@ function fillLegs(uniq,legs){
     if(slot)slot.innerHTML=`<span class="leg">${ico("nav")}${l.t?fmtDur(l.t)+" · "+l.km+" km drive":"~"+l.km+" km straight line"}</span>`;
   });
 }
+let pinMk={},legLayers=[],focusId=null;
+function setFocusStyle(trio){
+  const ids=trio?new Set(trio.map(x=>x.s.id)):null;
+  Object.entries(pinMk).forEach(([id,mk])=>{const e=mk.getElement()?.firstElementChild;if(e)e.classList.toggle("dim",!!ids&&!ids.has(id))});
+  const seq=trio?trio.map(x=>x.ll.join()):[];
+  legLayers.forEach(L_=>{
+    const on=!trio||seq.some((k,i)=>i<seq.length-1&&((seq[i]===L_.a&&seq[i+1]===L_.b)));
+    L_.w.setStyle({opacity:on?.95:.2});L_.g.setStyle({opacity:on?1:.2,color:"#2c5a3d"});
+  });
+}
 function focusMap(id,zoom){
   if(!map)return;
-  const p=mappedStops().find(x=>x.s.id===id);
-  if(zoom&&p){
-    map.invalidateSize();map.flyTo(p.ll,17,{duration:.8});
+  const all=mappedStops(), i=all.findIndex(x=>x.s.id===id);
+  if(zoom&&i>=0){
+    focusId=id;
+    const trio=[all[i-1],all[i],all[i+1]].filter(Boolean);
+    map.invalidateSize();setFocusStyle(trio);
+    const b=L.latLngBounds(trio.map(x=>x.ll));
+    if(trio.length>1&&!b.getSouthWest().equals(b.getNorthEast()))map.flyToBounds(b,{padding:[45,45],maxZoom:17,duration:.8});
+    else map.flyTo(all[i].ll,17,{duration:.8});
     const w=document.querySelector(".mapwrap");
     if(w){const r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:"smooth",block:"center"})}
   }else{
-    const pts=mappedStops().map(x=>x.ll);
+    focusId=null;setFocusStyle(null);
+    const pts=all.map(x=>x.ll);
     if(pts.length)map.flyToBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:15,duration:.6});
   }
 }
@@ -400,9 +417,10 @@ async function drawMap(){
   (MAPBOX_TOKEN
     ?L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/{z}/{x}/{y}@2x?access_token="+MAPBOX_TOKEN,{tileSize:512,zoomOffset:-1,attribution:"© Mapbox © OpenStreetMap",maxZoom:20})
     :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19})).addTo(m);
+  pinMk={};legLayers=[];focusId=null;
   pts.forEach(p=>{
     const done=get("stop",p.s.id).done;
-    L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="pin ${done?"d":""}">${p.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:500})
+    pinMk[p.s.id]=L.marker(p.ll,{icon:L.divIcon({className:"",html:`<div class="pin ${done?"d":""}">${p.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:500})
       .addTo(m).on("click",()=>{open.add(p.s.id);render(true);const e=document.querySelector(`[data-ev="${p.s.id}"]`);e&&e.scrollIntoView({behavior:"smooth",block:"center"})});
   });
   const uniq=uniqPts(pts);
@@ -432,9 +450,10 @@ async function drawMap(){
     }
   }
   if(map!==m)return;
-  legs.forEach(l=>{
-    L.polyline(l.line,{color:"#fff",weight:9,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(m);
-    L.polyline(l.line,{color:"#2c5a3d",weight:5,lineCap:"round",lineJoin:"round",...(l.t?{}:{dashArray:"2 9"})}).addTo(m);
+  legs.forEach((l,i)=>{
+    const w=L.polyline(l.line,{color:"#fff",weight:9,opacity:.95,lineCap:"round",lineJoin:"round"}).addTo(m);
+    const g=L.polyline(l.line,{color:"#2c5a3d",weight:5,lineCap:"round",lineJoin:"round",...(l.t?{}:{dashArray:"2 9"})}).addTo(m);
+    legLayers.push({a:uniq[i].ll.join(),b:uniq[i+1].ll.join(),w,g});
   });
   fillLegs(uniq,legs);
   refit([].concat(...legs.map(l=>l.line)));
