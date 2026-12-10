@@ -139,6 +139,9 @@ textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px
 .stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-bottom:12px}
 .stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff55;display:block}
 .stamps i.on{background:var(--lime);border:0}
+.fl input,.fl select{width:100%}
+.fl select{border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0}
+.pcard .rm{position:absolute;top:6px;right:6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:#ffffffd9;color:#a33;display:grid;place-items:center;cursor:pointer}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:16px -20px 14px;padding:0 20px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:9px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:700}
@@ -221,13 +224,21 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const mapUrl=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+(/VIC|Australia/.test(a)?"":", Melbourne"));
 
 const placeUrl=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name.replace(/\s*\(.*?\)\s*/g," ").trim()+", "+p.address);
-let MAPBOX_TOKEN=null, custom=[], order={}, suggs=[], addDraft=null, suggT=null, D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
+let customPlaces=[], MAPBOX_TOKEN=null, custom=[], order={}, suggs=[], addDraft=null, suggT=null, D, state={}, docs=[], tab="trip", selDay=null, placeFilter="All", online=true, map=null, uploadFor=null;
 const open=new Set(), routeCache={}, noteTimers={};
 const key=(k,id)=>k+":"+id;
 const get=(k,id)=>state[key(k,id)]||{done:false,note:""};
 
 /* ---------- persistence ---------- */
 const saveLocal=()=>localStorage.setItem("mel-state",JSON.stringify(state));
+function applyCustomPlaces(){
+  D.places=D.places.filter(p=>!p.custom);
+  customPlaces.forEach(c=>{
+    D.places.push({name:c.name,address:c.address,tag:c.tag,description:c.description,custom:true,id:c.id});
+    if(c.lat!=null)D.coords[c.name]=[c.lat,c.lng];
+    if(c.url){D.links=D.links||{};D.links[c.name]={url:c.url,type:/instagram\.com/i.test(c.url)?"ig":"web"}}
+  });
+}
 async function load(){
   try{state=JSON.parse(localStorage.getItem("mel-state")||"{}")}catch{state={}}
   try{
@@ -239,6 +250,7 @@ async function load(){
   try{const r=await fetch("/api/docs"); if(r.ok)docs=(await r.json()).rows}catch{}
   try{order=JSON.parse(localStorage.getItem("mel-order")||"{}")}catch{order={}}
   try{const r=await fetch("/api/plan"); if(r.ok){const j=await r.json();custom=j.custom;order={...order,...j.order};saveOrder()}}catch{}
+  try{const r=await fetch("/api/places"); if(r.ok){customPlaces=(await r.json()).rows;applyCustomPlaces()}}catch{}
 }
 const saveOrder=()=>localStorage.setItem("mel-order",JSON.stringify(order));
 async function save(kind,id,patch){
@@ -416,7 +428,7 @@ const IMG=(()=>{try{return JSON.parse(localStorage.getItem("mel-img4")||"{}")}ca
 function prev(p){
   const L=(D.links||{})[p.name], inner=`<span class="fb">${ico(TAGICON[p.tag]||"pin")}</span>`;
   const att=`data-n="${esc(p.name)}"`;
-  const cam=`<button class="cam" data-act="photo" data-id="${esc(p.name)}" aria-label="Set photo">${ico("camera",16)}</button>`;
+  const cam=`<button class="cam" data-act="photo" data-id="${esc(p.name)}" aria-label="Set photo">${ico("camera",16)}</button>`+(p.custom?`<button class="rm" data-act="placerm" data-id="${esc(p.id)}" aria-label="Remove place">${ico("trash",16)}</button>`:"");
   return `<div class="pvw">${cam}`+(L?`<a class="pv" href="${esc(L.url)}" target="_blank" rel="noopener" ${att} aria-label="${esc(p.name)} ${L.type==="ig"?"Instagram":"website"}">${inner}</a>`
           :`<div class="pv" ${att}>${inner}</div>`)+"</div>";
 }
@@ -449,6 +461,7 @@ function places(){
   <div class="stampcard"><div class="hd"><span>Stamp card</span><span>${vis}/${D.places.length}</span></div>
     <div class="stamps">${Array.from({length:goal},(_,i)=>`<i class="${i<vis?"on":""}"></i>`).join("")}</div>
     <div style="font-size:13px;font-weight:600;opacity:.85">${vis>=goal?"Card complete!":(goal-vis)+" more stamps to fill the card"}</div></div>
+  <button class="addbtn" data-act="placeopen" style="margin:14px 0 0">${ico("plus")}Add a place</button>
   <div class="chips">${tags.map(t=>`<button class="chip ${t===placeFilter?"on":""}" data-act="filter" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
   <div class="grid">${list.map(p=>{const v=get("place",p.name).done;return `<div class="pcard ${v?"v":""}">
     ${prev(p)}<b>${esc(p.name)}</b><span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p>
@@ -523,6 +536,15 @@ document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-act]"); if(!el)return;
   const a=el.dataset.act,id=el.dataset.id;
   if(a==="addopen"){openAdd()}
+  else if(a==="placeopen"){openPlace()}
+  else if(a==="placesave"){await savePlace()}
+  else if(a==="placerm"){
+    if(!confirm("Remove this place from your list?"))return;
+    try{
+      const r=await fetch("/api/places?id="+id,{method:"DELETE"}); if(!r.ok)throw 0;
+      customPlaces=customPlaces.filter(c=>c.id!==id); applyCustomPlaces(); render(true); toast("Place removed");
+    }catch{toast("Could not remove (offline?)")}
+  }
   else if(a==="addclose"){$("#modal").classList.remove("show")}
   else if(a==="sugg"){
     const g=suggs[+el.dataset.i]; if(!g)return;
@@ -541,6 +563,34 @@ document.addEventListener("click",async e=>{
     }catch{toast("Could not remove (offline?)")}
   }
 });
+function openPlace(){
+  addDraft={address:null,ll:null}; suggs=[];
+  const tags=[...new Set(D.places.map(p=>p.tag))].sort();
+  $("#modal").innerHTML=`<div class="mback" data-act="addclose"></div><div class="msheet"><div class="grab"></div>
+    <h3>Add a place</h3>
+    <label class="fl">Name<input id="a-title" autocomplete="off" placeholder="Search a place or type a name"></label>
+    <div id="a-sugg"></div><div class="picked" id="a-picked"></div>
+    <label class="fl">Category<input id="p-tag" list="p-tags" autocomplete="off" placeholder="e.g. Cafe, Landmark" value="Cafe"></label>
+    <datalist id="p-tags">${tags.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+    <label class="fl">Description<input id="p-desc" autocomplete="off" placeholder="Optional, e.g. best flat white"></label>
+    <label class="fl">Website or Instagram<input id="p-url" type="url" autocomplete="off" placeholder="Optional, https://…"></label>
+    <button class="donebtn" data-act="placesave">${ico("plus",18)}Add to places</button></div>`;
+  $("#modal").classList.add("show");
+  setTimeout(()=>$("#a-title")?.focus(),50);
+}
+async function savePlace(){
+  const name=$("#a-title").value.trim();
+  if(!name)return toast("Enter a name");
+  if(D.places.some(p=>p.name.toLowerCase()===name.toLowerCase()))return toast("That place is already in your list");
+  const body={name,address:addDraft.address||"",tag:$("#p-tag").value.trim()||"Other",description:$("#p-desc").value.trim(),url:$("#p-url").value.trim(),
+    lat:addDraft.ll?addDraft.ll[0]:null,lng:addDraft.ll?addDraft.ll[1]:null};
+  try{
+    const r=await fetch("/api/places",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json(); if(!r.ok)throw new Error(j.error||"failed");
+    customPlaces.push(j.row); applyCustomPlaces(); placeFilter="All";
+    $("#modal").classList.remove("show"); render(true); toast("Place added");
+  }catch(err){toast("Could not add: "+(err.message||"offline"))}
+}
 function openAdd(){
   const day=D.days.find(d=>d.id===selDay), t=parse(day.date);
   addDraft={address:null,ll:null}; suggs=[];
@@ -581,7 +631,7 @@ document.addEventListener("input",e=>{
 });
 async function suggest(q){
   const ql=q.toLowerCase();
-  let out=D.places.filter(p=>p.name.toLowerCase().includes(ql)).slice(0,3).map(p=>({name:p.name,address:p.address,ll:D.coords[p.name]||null,mine:true}));
+  let out=$("#p-tag")?[]:D.places.filter(p=>p.name.toLowerCase().includes(ql)).slice(0,3).map(p=>({name:p.name,address:p.address,ll:D.coords[p.name]||null,mine:true}));
   if(MAPBOX_TOKEN){
     try{
       const r=await fetch(`https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(q)}&proximity=144.9631,-37.8136&country=au&limit=5&access_token=${MAPBOX_TOKEN}`);
