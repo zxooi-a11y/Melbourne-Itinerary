@@ -279,7 +279,7 @@ const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 const placeOf=n=>D.places.find(p=>p.name===n);
 function dayStops(dayId){
   const day=D.days.find(d=>d.id===dayId);
-  const base=day.stops.map((s,i)=>({...s,id:day.id+"-"+i,day})).filter(s=>!get("hide",s.id).done);
+  const base=day.stops.map((s,i)=>({...s,id:s.sid||day.id+"-"+i,day})).filter(s=>!get("hide",s.id).done);
   const extra=custom.filter(c=>c.day_id===dayId).map(c=>({time:c.time,title:c.title,notes:c.notes,address:c.address||null,ll:c.lat!=null?[c.lat,c.lng]:null,id:c.id,day,custom:true}));
   const all=[...base,...extra], ord=order[dayId];
   if(!ord)return all;
@@ -577,7 +577,7 @@ document.addEventListener("click",async e=>{
         render(true); toast("Stop deleted");
       }catch{toast("Could not delete (offline?)")}
     }else{
-      await save("hide",id,{done:true}); open.delete(id); render(true); toast("Stop deleted");
+      await save("hide",id,{done:true}); open.delete(id); render(true); toast(online?"Stop deleted":"Deleted on this device only – sync failed");
     }
   }
   else if(a==="restore"){
