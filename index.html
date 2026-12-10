@@ -399,8 +399,6 @@ function focusMap(id,zoom){
     const b=L.latLngBounds(trio.map(x=>x.ll));
     if(trio.length>1&&!b.getSouthWest().equals(b.getNorthEast()))map.flyToBounds(b,{padding:[45,45],maxZoom:17,duration:.8});
     else map.flyTo(all[i].ll,17,{duration:.8});
-    const w=document.querySelector(".mapwrap");
-    if(w){const r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:"smooth",block:"center"})}
   }else{
     focusId=null;setFocusStyle(null);
     const pts=all.map(x=>x.ll);
