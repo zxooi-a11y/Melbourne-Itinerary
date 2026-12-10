@@ -3,7 +3,7 @@
 // POST /api/state            -> body { kind, item_id, done?, note? } (upsert)
 import { neon } from '@neondatabase/serverless';
 
-const KINDS = new Set(['stop', 'place', 'option', 'photo']);
+const KINDS = new Set(['stop', 'place', 'option', 'photo', 'hide']);
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

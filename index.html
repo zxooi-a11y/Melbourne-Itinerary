@@ -162,6 +162,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px
 .dchip{border-radius:14px;padding:8px 12px;background:#fff;font-weight:800;font-size:13px;color:var(--g2);box-shadow:0 1px 6px #1b44301a;display:flex;flex-direction:column;align-items:center;min-width:54px}
 .dchip small{font-size:10px;font-weight:700;color:var(--mut)}
 .dchip.on{background:var(--lime);color:var(--g3)}
+.restore{display:block;margin:14px auto 0;font-weight:800;font-size:13px;color:var(--mut);text-decoration:underline}
 .sact{display:flex;gap:18px;justify-content:center;margin-top:4px}
 .sact button{font-weight:800;font-size:14px;color:var(--g2);padding:8px 4px}
 .sact .danger{color:#a33}
@@ -278,7 +279,7 @@ const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 const placeOf=n=>D.places.find(p=>p.name===n);
 function dayStops(dayId){
   const day=D.days.find(d=>d.id===dayId);
-  const base=day.stops.map((s,i)=>({...s,id:day.id+"-"+i,day}));
+  const base=day.stops.map((s,i)=>({...s,id:day.id+"-"+i,day})).filter(s=>!get("hide",s.id).done);
   const extra=custom.filter(c=>c.day_id===dayId).map(c=>({time:c.time,title:c.title,notes:c.notes,address:c.address||null,ll:c.lat!=null?[c.lat,c.lng]:null,id:c.id,day,custom:true}));
   const all=[...base,...extra], ord=order[dayId];
   if(!ord)return all;
@@ -311,7 +312,7 @@ function evCard(s,n){
   const p=s.place&&placeOf(s.place), mine=docs.filter(d=>d.stop_id===s.id);
   const flight=ic==="plane";
   return `<li class="ev ${st.done?"done":""} ${isOpen?"open":""}" data-ev="${s.id}">
-    <div><span class="bub">${ico(st.done?"check":ic,20)}${n?`<i>${n}</i>`:""}</span></div>
+    <div><span class="bub" data-act="evmenu" data-id="${s.id}" role="button" aria-label="Stop options">${ico(st.done?"check":ic,20)}${n?`<i>${n}</i>`:""}</span></div>
     <div><div class="card">
       <button class="head" data-act="exp" data-id="${s.id}" aria-expanded="${isOpen}">
         <span class="t"><b>${esc(s.title)}</b><span class="tm">${ico("clock")}${esc(s.time||"Flexible")}</span></span>
@@ -356,6 +357,7 @@ function trip(){
     <div class="hint">Tap to expand · press and hold an icon to reorder</div>
     <ul class="tl" data-day="${day.id}">${stops.map(s=>evCard(s,nums[s.id])).join("")}</ul>
     <button class="addbtn" data-act="addopen">${ico("plus")}Add a place or activity</button>
+    ${(()=>{const n=day.stops.filter((x,i)=>get("hide",day.id+"-"+i).done).length;return n?`<button class="restore" data-act="restore" data-day="${day.id}">Restore ${n} deleted stop${n>1?"s":""}</button>`:""})()}
   </section>`;
 }
 
@@ -543,6 +545,33 @@ document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-act]"); if(!el)return;
   const a=el.dataset.act,id=el.dataset.id;
   if(a==="addopen"){openAdd()}
+  else if(a==="evmenu"){
+    if(Date.now()-(window.__dragEnd||0)<600)return;
+    const s=D.days.flatMap(d=>dayStops(d.id)).find(x=>x.id===id); if(!s)return;
+    $("#modal").innerHTML=`<div class="mback" data-act="addclose"></div><div class="msheet"><div class="grab"></div>
+      <h3>${esc(s.title)}</h3><div class="desc" style="margin:-6px 0 0">${esc(s.time||"Flexible")}</div>
+      <button class="donebtn" style="background:#b3382c;color:#fff" data-act="delstop" data-id="${esc(id)}">${ico("trash",18)}Delete from itinerary</button>
+      <button class="sact" style="justify-content:center;font-weight:800;color:var(--g2);padding:10px" data-act="addclose">Cancel</button></div>`;
+    $("#modal").classList.add("show");
+  }
+  else if(a==="delstop"){
+    $("#modal").classList.remove("show");
+    if(/^c-/.test(id)){
+      try{
+        const r=await fetch("/api/plan?id="+id,{method:"DELETE"}); if(!r.ok)throw 0;
+        custom=custom.filter(c=>c.id!==id); docs=docs.filter(d=>d.stop_id!==id); open.delete(id);
+        for(const k in order)order[k]=order[k].filter(x=>x!==id); saveOrder();
+        render(true); toast("Stop deleted");
+      }catch{toast("Could not delete (offline?)")}
+    }else{
+      await save("hide",id,{done:true}); open.delete(id); render(true); toast("Stop deleted");
+    }
+  }
+  else if(a==="restore"){
+    const day=D.days.find(d=>d.id===el.dataset.day);
+    for(let i=0;i<day.stops.length;i++){const sid=day.id+"-"+i;if(get("hide",sid).done)await save("hide",sid,{done:false})}
+    render(true); toast("Stops restored");
+  }
   else if(a==="placeopen"){openPlace()}
   else if(a==="placeinfo"){openPlaceInfo(id)}
   else if(a==="placeedit"){openPlace(customPlaces.find(c=>c.id===id))}
@@ -734,6 +763,7 @@ async function suggest(q){
   function end(){
     clearTimeout(timer); removeEventListener("pointermove",onMove); removeEventListener("pointerup",end); removeEventListener("pointercancel",end);
     if(!active)return;
+    window.__dragEnd=Date.now();
     active=false; cancelAnimationFrame(raf);
     li.style.transform=""; li.classList.remove("lift"); ul.classList.remove("sorting");
     const now=ids();
