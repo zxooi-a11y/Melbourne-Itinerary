@@ -1,6 +1,6 @@
 # Walking itinerary: Fri 11 Dec
 
-Start: Prima Pearl Tower, 9 Power St, Southbank. 29 unvisited spots (Bakery, Cafe, Landmark, Restaurant). Distances and times are Mapbox walking routes (walking only, no stops).
+Start: Prima Pearl Tower, 9 Power St, Southbank. 30 unvisited spots (Bakery, Cafe, Landmark, Restaurant). Distances and times are Mapbox walking routes (walking only, no stops).
 
 | # | Stop | Type | Walk from previous | Address |
 |---|---|---|---|---|
