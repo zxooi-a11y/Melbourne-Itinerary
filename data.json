@@ -209,7 +209,7 @@
     {
      "time": "9:00 AM",
      "title": "Walking route start: Prima Pearl Tower",
-     "notes": "Start of the Fri 11 Dec walking route from 9:00 AM: 25 stops, about 4.0 h of walking, 20 km. Opening hours are listed on each stop (check before going — hours change).",
+     "notes": "Start of the Fri 11 Dec walking route from 9:00 AM: 23 stops, about 3.6 h of walking, 18 km. Opening hours are listed on each stop (check before going — hours change).",
      "place": "Prima Pearl Tower",
      "address": "9 Power Street, Southbank Victoria 3006, Australia",
      "ll": [
@@ -240,31 +240,9 @@
      "place": "Dance Bakes"
     },
     {
-     "time": "10:13 AM",
-     "title": "3. Shrine of Rememberance",
-     "notes": "Open Fri 10 AM – 5 PM · Walk from Dance Bakes: 24 min, 1.9 km",
-     "address": "Birdwood Avenue, Melbourne VIC 3004",
-     "ll": [
-      -37.831435,
-      144.977095
-     ],
-     "place": "Shrine of Rememberance"
-    },
-    {
-     "time": "10:33 AM",
-     "title": "4. National Gallery of Victoria",
-     "notes": "Open Fri 10 AM – 5 PM · Walk from Shrine of Rememberance: 15 min, 1.4 km",
-     "address": "180 St Kilda Road, Southbank VIC 3006",
-     "ll": [
-      -37.822667,
-      144.968898
-     ],
-     "place": "National Gallery of Victoria"
-    },
-    {
-     "time": "10:46 AM",
-     "title": "5. Yarra River",
-     "notes": "Open 24 hours · Walk from National Gallery of Victoria: 8 min, 0.7 km",
+     "time": "10:11 AM",
+     "title": "3. Yarra River",
+     "notes": "Open 24 hours · Walk from Dance Bakes: 22 min, 1.9 km",
      "address": "Southbank Promenade, Southbank VIC 3006",
      "ll": [
       -37.820319,
@@ -273,31 +251,9 @@
      "place": "Yarra River"
     },
     {
-     "time": "11:02 AM",
-     "title": "6. Pinned Coffee",
-     "notes": "Opening hours not confirmed – check before going · Walk from Yarra River: 11 min, 0.8 km",
-     "address": "360 Little Collins Street, Melbourne VIC 3000",
-     "ll": [
-      -37.815325,
-      144.962674
-     ],
-     "place": "Pinned Coffee"
-    },
-    {
-     "time": "11:23 AM",
-     "title": "7. It’s Bagel",
-     "notes": "Opening hours not confirmed – check before going · Walk from Pinned Coffee: 6 min, 0.4 km",
-     "address": "50 Queen Street, Melbourne VIC 3000",
-     "ll": [
-      -37.817576,
-      144.962141
-     ],
-     "place": "It’s Bagel"
-    },
-    {
-     "time": "11:42 AM",
-     "title": "8. Hectors Deli",
-     "notes": "Open Fri 7 AM – 3 PM · CBD branch · Walk from It’s Bagel: 4 min, 0.3 km",
+     "time": "10:30 AM",
+     "title": "4. Hectors Deli",
+     "notes": "Open Fri 7 AM – 3 PM · CBD branch · Walk from Yarra River: 14 min, 1.1 km",
      "address": "430 Little Collins Street, Melbourne VIC 3000",
      "ll": [
       -37.815965,
@@ -306,20 +262,9 @@
      "place": "Hectors Deli"
     },
     {
-     "time": "12:05 PM",
-     "title": "9. Nico's Sandwich Deli",
-     "notes": "Open Fri 7 AM – 2 PM · CBD branch · Walk from Hectors Deli: 8 min, 0.7 km",
-     "address": "1 Healeys Lane, Melbourne VIC 3000",
-     "ll": [
-      -37.813924,
-      144.955984
-     ],
-     "place": "Nico's Sandwich Deli"
-    },
-    {
-     "time": "12:25 PM",
-     "title": "10. Higher Ground",
-     "notes": "Open Fri 7 AM – 5 PM · CBD branch · Walk from Nico's Sandwich Deli: 5 min, 0.4 km",
+     "time": "10:54 AM",
+     "title": "5. Higher Ground",
+     "notes": "Open Fri 7 AM – 5 PM · CBD branch · Walk from Hectors Deli: 9 min, 0.8 km",
      "address": "650 Little Bourke Street, Melbourne VIC 3000",
      "ll": [
       -37.815897,
@@ -328,86 +273,20 @@
      "place": "Higher Ground"
     },
     {
-     "time": "12:54 PM",
-     "title": "11. Brother Baba Budan",
-     "notes": "Open Fri 7 AM – 6 PM · CBD branch · Walk from Higher Ground: 14 min, 1.1 km",
-     "address": "359 Little Bourke Street, Melbourne VIC 3000",
+     "time": "11:15 AM",
+     "title": "6. Nico's Sandwich Deli",
+     "notes": "Open Fri 7 AM – 2 PM · CBD branch · Walk from Higher Ground: 6 min, 0.4 km",
+     "address": "1 Healeys Lane, Melbourne VIC 3000",
      "ll": [
-      -37.813521,
-      144.962134
+      -37.813924,
+      144.955984
      ],
-     "place": "Brother Baba Budan"
+     "place": "Nico's Sandwich Deli"
     },
     {
-     "time": "1:14 PM",
-     "title": "12. Lulu & me Cheescakes",
-     "notes": "Open Fri around 9 AM – 2 PM (listing unclear) · Walk from Brother Baba Budan: 5 min, 0.4 km",
-     "address": "173 Swanston Street, Melbourne VIC 3000",
-     "ll": [
-      -37.813795,
-      144.965554
-     ],
-     "place": "Lulu & me Cheescakes"
-    },
-    {
-     "time": "1:39 PM",
-     "title": "13. N Lee Bakery",
-     "notes": "Open Fri 6 AM – 4 PM · CBD branch · Walk from Lulu & me Cheescakes: 10 min, 0.7 km",
-     "address": "61 Little Collins Street, Melbourne VIC 3000",
-     "ll": [
-      -37.813062,
-      144.971616
-     ],
-     "place": "N Lee Bakery"
-    },
-    {
-     "time": "1:54 PM",
-     "title": "14. Raya Bakery",
-     "notes": "Open Fri 8 AM – 4 PM · CBD branch · Walk from N Lee Bakery: 0 min, 0.0 km",
-     "address": "61 Little Collins Street, Melbourne VIC 3000",
-     "ll": [
-      -37.813062,
-      144.971616
-     ],
-     "place": "Raya Bakery"
-    },
-    {
-     "time": "2:11 PM",
-     "title": "15. Warkop",
-     "notes": "Open Fri 7 AM – 3 PM · CBD branch · Walk from Raya Bakery: 2 min, 0.2 km",
-     "address": "13 Little Collins Street, Melbourne VIC 3000",
-     "ll": [
-      -37.812534,
-      144.973177
-     ],
-     "place": "Warkop"
-    },
-    {
-     "time": "2:39 PM",
-     "title": "16. State Library Victoria",
-     "notes": "Open Fri 10 AM – 6 PM · Walk from Warkop: 13 min, 1.0 km",
-     "address": "328 Swanston Street, Melbourne VIC 3000",
-     "ll": [
-      -37.80977,
-      144.965535
-     ],
-     "place": "State Library Victoria"
-    },
-    {
-     "time": "2:47 PM",
-     "title": "17. Bakemono",
-     "notes": "Open Fri 7:30 AM – 3 PM · Walk from State Library Victoria: 3 min, 0.2 km",
-     "address": "273 Little Lonsdale Street, Melbourne VIC 3000",
-     "ll": [
-      -37.810836,
-      144.963822
-     ],
-     "place": "Bakemono"
-    },
-    {
-     "time": "3:12 PM",
-     "title": "18. in.btwn cafe",
-     "notes": "Opening hours not confirmed – check before going · Walk from Bakemono: 10 min, 0.8 km",
+     "time": "11:43 AM",
+     "title": "7. in.btwn cafe",
+     "notes": "Opening hours not confirmed – check before going · Walk from Nico's Sandwich Deli: 13 min, 1.0 km",
      "address": "11 Dhanga Djeembana Walk, Melbourne VIC 3000",
      "ll": [
       -37.807841,
@@ -416,8 +295,8 @@
      "place": "in.btwn cafe"
     },
     {
-     "time": "3:27 PM",
-     "title": "19. DOH - Daily Oven Heaven",
+     "time": "11:58 AM",
+     "title": "8. DOH - Daily Oven Heaven",
      "notes": "Opening hours not confirmed – check before going · Walk from in.btwn cafe: 0 min, 0.0 km",
      "address": "9 Dhanga Djeembana Walk, Melbourne VIC 3000",
      "ll": [
@@ -427,8 +306,8 @@
      "place": "DOH - Daily Oven Heaven"
     },
     {
-     "time": "3:48 PM",
-     "title": "20. regulars",
+     "time": "12:19 PM",
+     "title": "9. regulars",
      "notes": "Opening hours not confirmed – check before going · Walk from DOH: 6 min, 0.5 km",
      "address": "38-40 Little La Trobe Street, Melbourne VIC 3000",
      "ll": [
@@ -438,9 +317,20 @@
      "place": "regulars"
     },
     {
-     "time": "4:09 PM",
-     "title": "21. Little Rogue",
-     "notes": "Open Fri 7:30 AM – 5 PM · Walk from regulars: 6 min, 0.5 km",
+     "time": "12:42 PM",
+     "title": "10. State Library Victoria",
+     "notes": "Open Fri 10 AM – 6 PM · Walk from regulars: 8 min, 0.6 km",
+     "address": "328 Swanston Street, Melbourne VIC 3000",
+     "ll": [
+      -37.80977,
+      144.965535
+     ],
+     "place": "State Library Victoria"
+    },
+    {
+     "time": "12:50 PM",
+     "title": "11. Little Rogue",
+     "notes": "Open Fri 7:30 AM – 5 PM · Walk from State Library Victoria: 3 min, 0.2 km",
      "address": "12 Drewery Lane, Melbourne VIC 3000",
      "ll": [
       -37.81098,
@@ -449,31 +339,97 @@
      "place": "Little Rogue"
     },
     {
-     "time": "4:29 PM",
-     "title": "22. Yonaka Night Dessert Cafe",
-     "notes": "Opening hours not confirmed – check before going · Walk from Little Rogue: 5 min, 0.4 km",
-     "address": "239 Bourke Street, Melbourne VIC 3000",
+     "time": "1:05 PM",
+     "title": "12. Bakemono",
+     "notes": "Open Fri 7:30 AM – 3 PM · Walk from Little Rogue: 0 min, 0.0 km",
+     "address": "273 Little Lonsdale Street, Melbourne VIC 3000",
      "ll": [
-      -37.8135,
-      144.966486
+      -37.810836,
+      144.963822
      ],
-     "place": "Yonaka Night Dessert Cafe"
+     "place": "Bakemono"
     },
     {
-     "time": "4:46 PM",
-     "title": "23. Remo's Pasta & Tiramisu Italian Restaurant",
-     "notes": "Open Fri 11:30 AM – 8 PM · CBD branch · Walk from Yonaka Night Dessert Cafe: 2 min, 0.1 km",
-     "address": "198 Little Collins Street, Melbourne VIC 3000",
+     "time": "1:25 PM",
+     "title": "13. Brother Baba Budan",
+     "notes": "Open Fri 7 AM – 6 PM · CBD branch · Walk from Bakemono: 5 min, 0.5 km",
+     "address": "359 Little Bourke Street, Melbourne VIC 3000",
      "ll": [
-      -37.814034,
-      144.967319
+      -37.813521,
+      144.962134
      ],
-     "place": "Remo's Pasta & Tiramisu Italian Restaurant"
+     "place": "Brother Baba Budan"
     },
     {
-     "time": "5:06 PM",
-     "title": "24. Hosier Lane",
-     "notes": "Open 24 hours · Walk from Remo's Pasta & Tiramisu Italian Restaurant: 5 min, 0.4 km",
+     "time": "1:45 PM",
+     "title": "14. Lulu & me Cheescakes",
+     "notes": "Open Fri around 9 AM – 2 PM (listing unclear) · Walk from Brother Baba Budan: 5 min, 0.4 km",
+     "address": "173 Swanston Street, Melbourne VIC 3000",
+     "ll": [
+      -37.813795,
+      144.965554
+     ],
+     "place": "Lulu & me Cheescakes"
+    },
+    {
+     "time": "2:11 PM",
+     "title": "15. Warkop",
+     "notes": "Open Fri 7 AM – 3 PM · CBD branch · Walk from Lulu & me Cheescakes: 11 min, 0.9 km",
+     "address": "13 Little Collins Street, Melbourne VIC 3000",
+     "ll": [
+      -37.812534,
+      144.973177
+     ],
+     "place": "Warkop"
+    },
+    {
+     "time": "2:28 PM",
+     "title": "16. Raya Bakery",
+     "notes": "Open Fri 8 AM – 4 PM · CBD branch · Walk from Warkop: 2 min, 0.2 km",
+     "address": "61 Little Collins Street, Melbourne VIC 3000",
+     "ll": [
+      -37.813062,
+      144.971616
+     ],
+     "place": "Raya Bakery"
+    },
+    {
+     "time": "2:43 PM",
+     "title": "17. N Lee Bakery",
+     "notes": "Open Fri 6 AM – 4 PM · CBD branch · Walk from Raya Bakery: 0 min, 0.0 km",
+     "address": "61 Little Collins Street, Melbourne VIC 3000",
+     "ll": [
+      -37.813062,
+      144.971616
+     ],
+     "place": "N Lee Bakery"
+    },
+    {
+     "time": "3:09 PM",
+     "title": "18. Pinned Coffee",
+     "notes": "Opening hours not confirmed – check before going · Walk from N Lee Bakery: 11 min, 0.9 km",
+     "address": "360 Little Collins Street, Melbourne VIC 3000",
+     "ll": [
+      -37.815325,
+      144.962674
+     ],
+     "place": "Pinned Coffee"
+    },
+    {
+     "time": "3:30 PM",
+     "title": "19. It’s Bagel",
+     "notes": "Opening hours not confirmed – check before going · Walk from Pinned Coffee: 6 min, 0.4 km",
+     "address": "50 Queen Street, Melbourne VIC 3000",
+     "ll": [
+      -37.817576,
+      144.962141
+     ],
+     "place": "It’s Bagel"
+    },
+    {
+     "time": "3:55 PM",
+     "title": "20. Hosier Lane",
+     "notes": "Open 24 hours · Walk from It’s Bagel: 10 min, 0.9 km",
      "address": "Hosier Lane, Melbourne VIC 3000",
      "ll": [
       -37.816352,
@@ -482,9 +438,31 @@
      "place": "Hosier Lane"
     },
     {
-     "time": "5:34 PM",
-     "title": "25. Good Measure",
-     "notes": "Open Fri 8 AM – late (bar by night) · Walk from Hosier Lane: 23 min, 1.8 km · Last stop – then head back towards Crown for Elf",
+     "time": "4:05 PM",
+     "title": "21. Remo's Pasta & Tiramisu Italian Restaurant",
+     "notes": "Open Fri 11:30 AM – 8 PM · CBD branch · Walk from Hosier Lane: 5 min, 0.4 km",
+     "address": "198 Little Collins Street, Melbourne VIC 3000",
+     "ll": [
+      -37.814034,
+      144.967319
+     ],
+     "place": "Remo's Pasta & Tiramisu Italian Restaurant"
+    },
+    {
+     "time": "4:22 PM",
+     "title": "22. Yonaka Night Dessert Cafe",
+     "notes": "Opening hours not confirmed – check before going · Walk from Remo's Pasta & Tiramisu Italian Restaurant: 2 min, 0.1 km",
+     "address": "239 Bourke Street, Melbourne VIC 3000",
+     "ll": [
+      -37.8135,
+      144.966486
+     ],
+     "place": "Yonaka Night Dessert Cafe"
+    },
+    {
+     "time": "4:58 PM",
+     "title": "23. Good Measure",
+     "notes": "Open Fri 8 AM – late (bar by night) · Walk from Yonaka Night Dessert Cafe: 21 min, 1.7 km · Last stop – then head back towards Crown for Elf",
      "address": "193 Lygon Street, Carlton VIC 3053",
      "ll": [
       -37.801096,
@@ -495,7 +473,7 @@
     {
      "time": "7:00 PM",
      "title": "Elf Musical @ Crown LIVE",
-     "notes": "38 min walk from Good Measure to Crown LIVE (Airbnb is 6 min away) · pre-book tickets. Not reached today (no CBD branch, too far): Amann Patisserie, Core Roasters, T&L, Tone Coffee Roasters, Baker Bleu",
+     "notes": "38 min walk from Good Measure to Crown LIVE (Airbnb is 6 min away) · pre-book tickets. Not reached today (too far, no CBD branch): Amann Patisserie, Core Roasters, T&L, Tone Coffee Roasters, Baker Bleu",
      "place": "Crown LIVE"
     }
    ],
